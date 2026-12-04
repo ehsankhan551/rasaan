@@ -2,7 +2,7 @@
   "name": "The California Burger",
   "short_name": "Cali Burger",
   "description": "Order fresh smash burgers and fries from The California Burger, Riyadh & Jeddah.",
-  "start_url": "/",
+  "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
