@@ -43,7 +43,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .ti{position:absolute;left:0;top:0;width:150px;transform-origin:50% 100%;will-change:transform}
 .ti .tag{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#111;font:700 12px/1 "DM Sans";padding:5px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .ti .tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:#ddd}
-.ti svg{display:block;width:100%;height:auto;margin-top:12px}
+.ti svg,.ti img{display:block;width:100%;height:auto;margin-top:12px}
+.ti img{filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
 .cap{position:absolute;left:0;right:0;top:340px;text-align:center}
 .cap b{font:400 22px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em}
 .cap span{display:block;color:var(--ched);font-weight:700}
@@ -60,7 +61,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .sec{font:400 22px/1.1 Anton,Impact,sans-serif;margin:8px 16px 10px;letter-spacing:.01em}
 .list{display:grid;gap:10px;padding:0 14px}
 .row{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:16px;background:var(--chip);text-align:left;width:100%}
-.row svg{width:84px;height:72px}
+.row svg,.row img{width:84px;height:72px;object-fit:contain}
 .row h3{margin:0;font-size:15px}
 .row p{margin:2px 0 0;color:var(--mut);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .row b{white-space:nowrap}
@@ -79,7 +80,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .dsvg{position:absolute;inset:30px 40px 34px;display:grid;place-items:center}
 .dsvg svg{max-width:100%;max-height:100%}
 .back{position:absolute;left:10px;top:8px;background:var(--s);box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.b360{position:absolute;right:14px;bottom:12px;font-size:12px;font-weight:700;padding:4px 8px;border-radius:10px;background:var(--s);color:var(--ink)}
+.b360{position:absolute;right:12px;top:12px;height:36px;font-size:13px;font-weight:700;padding:0 12px;border-radius:18px;background:var(--s);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.b360[aria-pressed=true]{background:var(--red);color:#fff}
+.b360[hidden]{display:none}
+.dsvg img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(0,0,0,.3));will-change:transform}
 .dhint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:var(--mut);margin:0}
 .dbody{padding:16px 18px 20px}
 .trow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -113,7 +117,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .sh h2{margin:0;font:400 24px/1 Anton,Impact,sans-serif}
 .sbody{overflow-y:auto;padding:4px 16px 16px}
 .ci{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.ci svg{width:60px;height:52px}
+.ci svg,.ci img{width:60px;height:52px;object-fit:contain}
 .ci h4{margin:0;font-size:14px}
 .ci p{margin:0;color:var(--mut);font-size:12px}
 .qty{display:flex;align-items:center;gap:2px;background:var(--chip);border-radius:20px}
@@ -180,15 +184,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 <div class="br"><b>Jeddah · Al Khalidiyyah</b><span>Prince Saud Al Faisal St</span></div>
 <div class="br"><b>Jeddah · Al Marwah</b><span>Hira St</span></div>
 </section>
-<p class="note">Prototype. Burger and fries prices and calories are from the indicative menu; final costing to be confirmed. Drink prices, delivery fee and combo are placeholders.</p>
+<p class="note">Prototype. Burger and fries prices and calories are from the indicative menu; final costing to be confirmed. Photos from the menu; drinks, the Little 1x1 and other lettuce-wrap sizes are drawn until photos arrive. Drink prices, delivery fee and combo are placeholders.</p>
 </main>
 <section class="detail" id="detail" aria-label="Item details">
 <div class="dscroll">
 <div class="dstage" id="dstage">
 <div class="dsvg" id="dsvg"></div>
 <button class="ib back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-<span class="b360">360°</span>
-<p class="dhint">Drag to spin</p>
+<button class="b360" id="mode" aria-pressed="false">Build in 3D</button>
+<p class="dhint" id="dhint">Drag to spin</p>
 </div>
 <div class="dbody">
 <div class="trow"><h1 id="dName"></h1></div>
@@ -285,7 +289,10 @@ for(let i=0;i<10;i++){const a=i/10*TAU+ang,sn=Math.sin(a);if(sn<.05)continue;con
 s+=`<rect x="92" y="150" width="116" height="46" rx="6" fill="#fff"/><text x="150" y="178" font-family="Pacifico" font-size="18" fill="#cc0000" text-anchor="middle">California</text>`;
 s+=`<ellipse cx="150" cy="80" rx="76" ry="14" fill="#f1ede9" stroke="#cfc8c1" stroke-width="2"/>`;
 return `<svg viewBox="0 10 300 286" aria-hidden="true">${s}</svg>`}
-function art(it,ang,o){o=o||{};if(it.cat==='burgers')return burgerSVG({patties:(o.size??it.size)+1,wrap:!!it.wrap,...o},ang);if(it.kind==='fries')return friesSVG(it.top,ang);return cupSVG(it.kind,ang)}
+const SZPH=[null,'b2','b3','b4','b5'];
+function photoFor(m,o){o=o||{};if(m.cat==='burgers'){const sz=o.size??m.size,w=o.wrap??m.wrap;return w?(sz===1?'b6':null):SZPH[sz]}return m.kind==='fries'?m.id:null}
+const pimg=k=>`<img src="img/${k}.webp" alt="" draggable="false">`;
+function art(it,ang,o){o=o||{};if(!o.build){const ph=photoFor(it,o);if(ph)return pimg(ph)}if(it.cat==='burgers')return burgerSVG({patties:(o.size??it.size)+1,wrap:!!it.wrap,...o},ang);if(it.kind==='fries')return friesSVG(it.top,ang);return cupSVG(it.kind,ang)}
 const basePrice=it=>it.cat==='burgers'?SIZES[it.size][1]:it.price;
 const calTxt=n=>n?n.toLocaleString('en')+' cal':'';
 /* state */
@@ -298,7 +305,7 @@ chips.innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRing();renderList()});
 /* turntable */
 const stage=$('#stage'),ring=$('#ring');
-function buildRing(){items=MENU.filter(m=>cat==='all'?(m.cat==='burgers'&&!m.wrap)||m.id==='f4'||m.id==='d1'||m.id==='b6':m.cat===cat);rot=0;vel=0;
+function buildRing(){items=MENU.filter(m=>cat==='all'?photoFor(m)&&['b2','b3','b4','b5','b6','f2','f4','f3'].includes(m.id):m.cat===cat);rot=0;vel=0;
 ring.innerHTML=items.map((it,i)=>`<div class="ti" data-i="${i}"><span class="tag">${sar(basePrice(it))}</span><div class="art"></div></div>`).join('');
 $('#dots').innerHTML=items.map(()=>'<i></i>').join('');items.forEach(it=>it._a=99);place()}
 const step=()=>TAU/items.length;
@@ -307,7 +314,7 @@ function place(){const W=stage.clientWidth,n=items.length,Rx=W*.33,cy=275;
 ring.querySelectorAll('.ti').forEach((el,i)=>{const a=i*step()+rot,c=Math.cos(a),sc=.52+.48*(c+1)/2;
 const x=W/2+Math.sin(a)*Rx-75,yy=cy-(1-c)*48-(el.offsetHeight||150);
 el.style.transform=`translate(${f1(x)}px,${f1(yy)}px) scale(${sc.toFixed(3)})`;el.style.zIndex=Math.round(c*100)+100;el.style.opacity=(.45+.55*(c+1)/2).toFixed(2);
-const it=items[i];if(Math.abs(a-it._a)>.12){it._a=a;el.querySelector('.art').innerHTML=art(it,-a*1.0)}});
+const it=items[i];if(photoFor(it)){if(it._a===99){it._a=0;el.querySelector('.art').innerHTML=art(it,0)}}else if(Math.abs(a-it._a)>.12){it._a=a;el.querySelector('.art').innerHTML=art(it,-a*1.0)}});
 const f=items[front()];$('#fName').textContent=f.name;$('#fPrice').textContent=sar(basePrice(f));
 $('#dots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===front()))}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -334,7 +341,7 @@ $('#list').addEventListener('click',e=>{const p=e.target.closest('.plus');if(p){
 $('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row'))e.target.click()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderList()});
 /* detail */
-let cur=null,opts={},dAng=.5,dVel=0,dRaf=0,spinIdle=true;
+let cur=null,opts={},dAng=.5,dVel=0,dRaf=0,spinIdle=true,build=false,lastPh='';
 const defOpts=m=>m.cat==='burgers'?{size:m.size,onion:'fresh',wrap:!!m.wrap,tomato:true,lettuce:true,combo:false}:{};
 function unit(m,o){if(m.cat==='burgers')return SIZES[o.size][1]+(o.combo?COMBO:0);return m.price}
 const optText=(m,o)=>m.cat==='burgers'?[SIZES[o.size][0],o.wrap?'Lettuce wrap':'Bun',o.onion==='none'?'No onion':o.onion==='caramelized'?'Caramelized onion':'Fresh onion',o.tomato?'':'No tomato',o.lettuce||o.wrap?'':'No lettuce',o.combo?'+ Fries & drink':''].filter(Boolean).join(' · '):(calTxt(m.cal)||'');
@@ -348,16 +355,21 @@ if(!opts.wrap)h+=seg('lettuce','Lettuce',[[true,'Yes'],[false,'No']]);
 h+=seg('combo','Make it a combo',[[false,'Burger only'],[true,'+ Fries & drink','+ '+sar(COMBO)]])}
 $('#dOpts').innerHTML=h;updPrice()}
 function updPrice(){const p=unit(cur,opts);$('#dPrice').textContent=sar(p);$('#dCal').textContent=calTxt(CAL(cur,opts));const a=$('#addBtn');if(!a.classList.contains('done'))a.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg> Add to cart · ${sar(p)}`}
-function drawD(){$('#dsvg').innerHTML=art(cur,dAng,cur.cat==='burgers'?{...opts,flag:true}:{})}
+function drawD(){const ph=photoFor(cur,opts),usePh=ph&&!build,box=$('#dsvg');
+$('#mode').hidden=!(cur.cat==='burgers'&&ph);$('#mode').setAttribute('aria-pressed',build);
+$('#dhint').textContent=usePh?'Drag to turn':(cur.cat==='burgers'&&!ph&&!build?'Drawn preview · drag to spin':'Drag to spin');
+if(usePh){if(lastPh!==ph){box.innerHTML=pimg(ph);lastPh=ph}const im=box.firstChild;im.style.transform=`perspective(900px) rotateY(${(Math.sin(dAng)*22).toFixed(1)}deg)`}
+else{lastPh='';box.innerHTML=art(cur,dAng,cur.cat==='burgers'?{...opts,flag:true,build:true}:{build:true})}}
+$('#mode').onclick=()=>{build=!build;spinIdle=!reduce;drawD()};
 $('#dOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.k;opts[k]=JSON.parse(b.dataset.v);
 if(cur.cat==='burgers')$('#dName').textContent=NM(opts);
 renderOpts();drawD()});
-function openDetail(m){cur=m;opts=defOpts(m);dAng=.5;spinIdle=!reduce;$('#dName').textContent=m.name;$('#dDesc').textContent=m.desc;$('#instant').hidden=true;
+function openDetail(m){build=false;lastPh='';cur=m;opts=defOpts(m);dAng=.5;spinIdle=!reduce;$('#dName').textContent=m.name;$('#dDesc').textContent=m.desc;$('#instant').hidden=true;
 $('#dFav').setAttribute('aria-pressed',favs.has(m.id));const a=$('#addBtn');a.classList.remove('done');renderOpts();drawD();$('#detail').classList.add('open');$('#detail .dscroll').scrollTop=0;dLoop()}
 function dLoop(){cancelAnimationFrame(dRaf);let last=performance.now();const t=now=>{const dt=Math.min(40,now-last);last=now;if(!$('#detail').classList.contains('open'))return;
 if(!dDrag){if(Math.abs(dVel)>.0003){dAng+=dVel*dt;dVel*=.94;drawD()}else if(spinIdle){dAng+=dt*.0012;drawD()}}dRaf=requestAnimationFrame(t)};dRaf=requestAnimationFrame(t)}
 let dDrag=false,dx0=0,a0=0,dlx=0,dlt=0;const ds=$('#dstage');
-ds.addEventListener('pointerdown',e=>{if(e.target.closest('.back'))return;dDrag=true;spinIdle=false;dx0=dlx=e.clientX;dlt=performance.now();a0=dAng;dVel=0;ds.setPointerCapture(e.pointerId)});
+ds.addEventListener('pointerdown',e=>{if(e.target.closest('.back,.b360'))return;dDrag=true;spinIdle=false;dx0=dlx=e.clientX;dlt=performance.now();a0=dAng;dVel=0;ds.setPointerCapture(e.pointerId)});
 ds.addEventListener('pointermove',e=>{if(!dDrag)return;dAng=a0-(e.clientX-dx0)*.012;const now=performance.now();dVel=-(e.clientX-dlx)*.012/Math.max(1,now-dlt);dlx=e.clientX;dlt=now;drawD()});
 const dEnd=()=>{dDrag=false};ds.addEventListener('pointerup',dEnd);ds.addEventListener('pointercancel',dEnd);
 $('#back').onclick=()=>{$('#detail').classList.remove('open');cancelAnimationFrame(dRaf)};
