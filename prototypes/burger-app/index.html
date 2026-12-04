@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .plat{position:absolute;left:3%;right:3%;top:215px;height:116px;border-radius:50%;background:radial-gradient(60% 55% at 50% 38%,rgba(255,236,210,.16),transparent 70%),radial-gradient(closest-side,#2a2522,#1a1715 78%,#0c0a09);box-shadow:inset 0 -7px 0 #050404,inset 0 2px 0 rgba(255,255,255,.14),0 26px 40px rgba(0,0,0,.75)}
 .plat::after{content:"";position:absolute;inset:auto 8% -18px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
 .ti{position:absolute;left:0;top:0;width:150px;transform-origin:50% 100%;will-change:transform}
-.ti .tag{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#111;font:700 12px/1 "DM Sans";padding:5px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.ti .tag{opacity:var(--t,1);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#111;font:700 12px/1 "DM Sans";padding:5px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .ti .tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:#ddd}
 .ti .art{height:118px;margin-top:12px;display:flex;align-items:flex-end;justify-content:center}
 .ti svg,.ti img{display:block;max-width:100%;max-height:100%}
@@ -72,8 +72,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .info{margin:18px 14px;padding:16px;border-radius:18px;background:#111;color:#fff;display:grid;gap:10px}
 .info h3{margin:0;font:400 20px/1.1 Anton,Impact,sans-serif}
 .info p{margin:0;font-size:14px;opacity:.85}
-.br{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid #2b2b2b;padding-top:8px}
-.br span{opacity:.7;text-align:right}
+.br{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;border-top:1px solid #2b2b2b;padding-top:10px;color:#fff;text-decoration:none;min-height:44px}
+.bn small{display:block;opacity:.65;font-size:13px}
+.dir{display:flex;align-items:center;gap:5px;white-space:nowrap;font-weight:700;font-size:13px;color:var(--ched)}
+.links{display:grid;gap:8px;margin-top:4px}
+.lk{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:22px;background:var(--red);color:#fff;font-weight:700;font-size:14px;text-decoration:none;text-align:center;padding:0 12px}
+.lk+.lk{background:#fff;color:#111}
+.socs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.so{width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#222;color:#fff}
+.so svg{width:21px;height:21px}
+.so:hover,.so:focus-visible{background:var(--red)}
 .note{color:var(--mut);font-size:13px;text-align:center;margin:0 20px 24px}
 .detail{position:absolute;inset:0;background:var(--s);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:5}
 .detail.open{transform:none}
@@ -182,11 +190,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 <section class="info">
 <h3>Fresh beef, ground daily</h3>
 <p>Open every day 1 PM – 1 AM · 4.6 on Google</p>
-<div class="br"><b>Riyadh · Al Malqa</b><span>Anas Ibn Malik Rd</span></div>
-<div class="br"><b>Riyadh</b><span>Salah Ad Din Al Ayyubi Rd</span></div>
-<div class="br"><b>Jeddah · Al Mohammadiyyah</b><span>Prince Sultan Rd</span></div>
-<div class="br"><b>Jeddah · Al Khalidiyyah</b><span>Prince Saud Al Faisal St</span></div>
-<div class="br"><b>Jeddah · Al Marwah</b><span>Hira St</span></div>
+<a class="br" href="https://maps.app.goo.gl/tJqo8Kgugi5re2rp6" target="_blank" rel="noopener"><span class="bn"><b>Riyadh · Al Malqa</b><small>Anas Ibn Malik Rd</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
+<a class="br" href="https://maps.app.goo.gl/Mdd7oSwBqzKNiyFC6" target="_blank" rel="noopener"><span class="bn"><b>Riyadh</b><small>Salah Ad Din Al Ayyubi Rd</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
+<a class="br" href="https://maps.app.goo.gl/sytZBxtLbXtYqftc8" target="_blank" rel="noopener"><span class="bn"><b>Jeddah · Al Mohammadiyyah</b><small>Prince Sultan Rd</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
+<a class="br" href="https://maps.app.goo.gl/eEr3qXDbfZkKFHt9A" target="_blank" rel="noopener"><span class="bn"><b>Jeddah · Al Khalidiyyah</b><small>Prince Saud Al Faisal St</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
+<a class="br" href="https://maps.app.goo.gl/qW1Kvrn4eUzufeAK6" target="_blank" rel="noopener"><span class="bn"><b>Jeddah · Al Marwah</b><small>Hira St</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
+<div class="links"><a class="lk" href="https://hungerstation.com/sa-en/restaurants/regions/riyadh/riyadh/the-california-burger-104300" target="_blank" rel="noopener">Order on HungerStation ›</a><a class="lk" href="https://sites.google.com/thecaliforniaburger.com/thecaliforniaburger/home" target="_blank" rel="noopener">Our website ›</a></div>
+<h3 style="margin-top:6px">Follow us</h3><div class="socs"><a class="so" href="https://www.instagram.com/thecaliforniaburger/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="so" href="https://www.tiktok.com/@tcbksa" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.6"/></svg></a><a class="so" href="https://www.snapchat.com/add/tcbksa" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.3 0 5 2.4 5 5.2v2.3l2 .6-1.6 1.4c.6 1.6 1.8 2.6 3.1 3-1 .8-2.3.6-2.9 1.6-.4.7-1.6.2-2.9.6-1 .3-1.7 1.6-2.7 1.6s-1.7-1.3-2.7-1.6c-1.3-.4-2.5.1-2.9-.6-.6-1-1.9-.8-2.9-1.6 1.3-.4 2.5-1.4 3.1-3L4.9 11.1l2-.6V8.2C7 5.4 8.7 3 12 3z"/></svg></a><a class="so" href="https://x.com/tcbksa" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a><a class="so" href="https://www.facebook.com/tcbksa/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h3l.5-3.5H14V7.8c0-1 .3-1.8 1.8-1.8h1.8V3a24 24 0 0 0-2.7-.2C12.3 2.8 10.5 4.4 10.5 7.4v2.1h-3V13h3v8"/></svg></a><a class="so" href="https://www.youtube.com/@TheCaliforniaBurger" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a><a class="so" href="https://wa.me/966555893423" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a></div>
 </section>
 
 </main>
@@ -209,7 +219,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 </section>
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" aria-label="Cart"><div class="sh"><h2 id="shT">Your order</h2><button class="ib" id="shX" aria-label="Close">✕</button></div><div class="sbody" id="sbody"></div></section>
-<section class="sheet" id="chat" aria-label="Chat"><div class="sh"><h2>Chat with us</h2><button class="ib" id="chX" aria-label="Close">✕</button></div><div class="sbody"><div class="msgs" id="msgs"><div class="m them">Hi! Welcome to The California Burger. How can we help?</div></div><div class="qr" id="qr"></div><p class="note" style="margin:14px 0 0">Customer service on WhatsApp: +966 55 589 3423</p></div></section>
+<section class="sheet" id="chat" aria-label="Chat"><div class="sh"><h2>Chat with us</h2><button class="ib" id="chX" aria-label="Close">✕</button></div><div class="sbody"><div class="msgs" id="msgs"><div class="m them">Hi! Welcome to The California Burger. How can we help?</div></div><div class="qr" id="qr"></div><p class="note" style="margin:14px 0 0"><a href="https://wa.me/966555893423" target="_blank" rel="noopener" style="color:var(--ok);font-weight:700">Chat on WhatsApp · +966 55 589 3423</a></p></div></section>
 <div class="toast" id="toast"></div>
 </div></div>
 
@@ -307,15 +317,15 @@ chips.innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRing();renderList()});
 /* turntable */
 const stage=$('#stage'),ring=$('#ring');
-function buildRing(){items=MENU.filter(m=>cat==='all'?['b1','b2','b3','b4','b5','b6','f4','f3'].includes(m.id):m.cat===cat);rot=0;vel=0;
+function buildRing(){items=MENU.filter(m=>cat==='all'?['b2','b3','b5','b6','f4'].includes(m.id):m.cat===cat);rot=0;vel=0;
 ring.innerHTML=items.map((it,i)=>`<div class="ti" data-i="${i}"><span class="tag">${sar(basePrice(it))}</span><div class="art"></div></div>`).join('');
 $('#dots').innerHTML=items.map(()=>'<i></i>').join('');items.forEach(it=>it._a=99);place()}
 const step=()=>TAU/items.length;
 const front=()=>{const n=items.length;return ((Math.round(-rot/step())%n)+n)%n};
-function place(){const W=stage.clientWidth,n=items.length,Rx=W*.33,cy=275;
-ring.querySelectorAll('.ti').forEach((el,i)=>{const a=i*step()+rot,c=Math.cos(a),sc=.52+.48*(c+1)/2;
+function place(){const W=stage.clientWidth,n=items.length,Rx=W*.39,cy=275;
+ring.querySelectorAll('.ti').forEach((el,i)=>{const a=i*step()+rot,c=Math.cos(a),k=(c+1)/2,sc=.36+.64*k**1.6;el.style.setProperty('--t',Math.max(0,Math.min(1,(c-.55)/.4)).toFixed(2));el.style.pointerEvents=c>-.2?'auto':'none';
 const x=W/2+Math.sin(a)*Rx-75,yy=cy-(1-c)*48-(el.offsetHeight||150);
-el.style.transform=`translate(${f1(x)}px,${f1(yy)}px) scale(${sc.toFixed(3)})`;el.style.zIndex=Math.round(c*100)+100;el.style.opacity=(.45+.55*(c+1)/2).toFixed(2);
+el.style.transform=`translate(${f1(x)}px,${f1(yy)}px) scale(${sc.toFixed(3)})`;el.style.zIndex=Math.round(c*100)+100;el.style.opacity=(.12+.88*k**2.2).toFixed(2);
 const it=items[i];if(photoFor(it)){if(it._a===99){it._a=0;el.querySelector('.art').innerHTML=art(it,0)}}else if(Math.abs(a-it._a)>.12){it._a=a;el.querySelector('.art').innerHTML=art(it,-a*1.0)}});
 const f=items[front()];$('#fName').textContent=f.name;$('#fPrice').textContent=sar(basePrice(f));
 $('#dots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===front()))}
