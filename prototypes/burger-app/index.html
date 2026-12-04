@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>California Burger App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#cc0000">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cali Burger">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pacifico&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
@@ -156,6 +164,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;z-index:20;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.inst{display:none;align-items:center;gap:10px;margin:2px 16px 10px;padding:8px 8px 8px 8px;border-radius:16px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.inst.on{display:flex}.inst img{width:40px;height:40px;border-radius:10px}.inst div{flex:1;line-height:1.2}.inst b{display:block;font-size:14px}.inst small{color:#777;font-size:12px}
+.inst .go{border:0;background:var(--red);color:#fff;font-weight:700;border-radius:18px;padding:9px 14px;font-size:13px;cursor:pointer}.inst .x{border:0;background:none;color:#999;font-size:16px;padding:6px;cursor:pointer}
+.isteps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}.isteps li{display:flex;gap:12px;align-items:center;font-size:15px}.isteps i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
+.isteps svg{vertical-align:-4px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gBun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a94a"/><stop offset="1" stop-color="#c9772a"/></linearGradient>
@@ -173,6 +186,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 <button class="ib bag" id="bagBtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><i id="cnt">0</i></button>
 </header>
 <main class="home" id="home">
+<div class="inst" id="inst"><img src="icons/icon-192.png" alt=""><div><b>Get the app</b><small>Free · adds to your home screen</small></div><button class="go" id="instGo">Install</button><button class="x" id="instX" aria-label="Dismiss">✕</button></div>
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search burgers and fries" aria-label="Search menu"></label>
 <nav class="chips" id="chips" aria-label="Categories"></nav>
 <section class="stage" id="stage" aria-label="Menu platter, swipe to spin">
@@ -195,7 +209,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 <a class="br" href="https://maps.app.goo.gl/sytZBxtLbXtYqftc8" target="_blank" rel="noopener"><span class="bn"><b>Jeddah · Al Mohammadiyyah</b><small>Prince Sultan Rd</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
 <a class="br" href="https://maps.app.goo.gl/eEr3qXDbfZkKFHt9A" target="_blank" rel="noopener"><span class="bn"><b>Jeddah · Al Khalidiyyah</b><small>Prince Saud Al Faisal St</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
 <a class="br" href="https://maps.app.goo.gl/qW1Kvrn4eUzufeAK6" target="_blank" rel="noopener"><span class="bn"><b>Jeddah · Al Marwah</b><small>Hira St</small></span><span class="dir"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Directions</span></a>
-<div class="links"><a class="lk" href="https://hungerstation.com/sa-en/restaurants/regions/riyadh/riyadh/the-california-burger-104300" target="_blank" rel="noopener">Order on HungerStation ›</a><a class="lk" href="https://sites.google.com/thecaliforniaburger.com/thecaliforniaburger/home" target="_blank" rel="noopener">Our website ›</a></div>
+<div class="links"><a class="lk" href="#" id="instLk" style="display:none">Download the app ›</a><a class="lk" href="https://hungerstation.com/sa-en/restaurants/regions/riyadh/riyadh/the-california-burger-104300" target="_blank" rel="noopener">Order on HungerStation ›</a><a class="lk" href="https://sites.google.com/thecaliforniaburger.com/thecaliforniaburger/home" target="_blank" rel="noopener">Our website ›</a></div>
 <h3 style="margin-top:6px">Follow us</h3><div class="socs"><a class="so" href="https://www.instagram.com/thecaliforniaburger/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="so" href="https://www.tiktok.com/@tcbksa" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.6"/></svg></a><a class="so" href="https://www.snapchat.com/add/tcbksa" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.3 0 5 2.4 5 5.2v2.3l2 .6-1.6 1.4c.6 1.6 1.8 2.6 3.1 3-1 .8-2.3.6-2.9 1.6-.4.7-1.6.2-2.9.6-1 .3-1.7 1.6-2.7 1.6s-1.7-1.3-2.7-1.6c-1.3-.4-2.5.1-2.9-.6-.6-1-1.9-.8-2.9-1.6 1.3-.4 2.5-1.4 3.1-3L4.9 11.1l2-.6V8.2C7 5.4 8.7 3 12 3z"/></svg></a><a class="so" href="https://x.com/tcbksa" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a><a class="so" href="https://www.facebook.com/tcbksa/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h3l.5-3.5H14V7.8c0-1 .3-1.8 1.8-1.8h1.8V3a24 24 0 0 0-2.7-.2C12.3 2.8 10.5 4.4 10.5 7.4v2.1h-3V13h3v8"/></svg></a><a class="so" href="https://www.youtube.com/@TheCaliforniaBurger" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a><a class="so" href="https://wa.me/966555893423" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a></div>
 </section>
 
@@ -218,6 +232,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 <div class="dbar"><button class="ib fav" id="dFav" aria-label="Save to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button><button class="add" id="addBtn"></button></div>
 </section>
 <div class="scrim" id="scrim"></div>
+<section class="sheet" id="ihelp" aria-label="Install the app"><div class="sh"><h2>Add to Home Screen</h2><button class="ib" id="ihX" aria-label="Close">✕</button></div><div class="sbody" id="ihB"></div></section>
 <section class="sheet" id="sheet" aria-label="Cart"><div class="sh"><h2 id="shT">Your order</h2><button class="ib" id="shX" aria-label="Close">✕</button></div><div class="sbody" id="sbody"></div></section>
 <section class="sheet" id="chat" aria-label="Chat"><div class="sh"><h2>Chat with us</h2><button class="ib" id="chX" aria-label="Close">✕</button></div><div class="sbody"><div class="msgs" id="msgs"><div class="m them">Hi! Welcome to The California Burger. How can we help?</div></div><div class="qr" id="qr"></div><p class="note" style="margin:14px 0 0"><a href="https://wa.me/966555893423" target="_blank" rel="noopener" style="color:var(--ok);font-weight:700">Chat on WhatsApp · +966 55 589 3423</a></p></div></section>
 <div class="toast" id="toast"></div>
@@ -424,6 +439,22 @@ const openChat=()=>{$('#chat').classList.add('open');$('#scrim').classList.add('
 $('#chatBtn').onclick=openChat;$('#chatTop').onclick=openChat;$('#menuBtn').onclick=()=>$('#menuTop').scrollIntoView({behavior:reduce?'auto':'smooth'});
 let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 buildRing();renderList();badge(false);
+
+/* install app (PWA) */
+(()=>{const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let dp=null;const bar=$('#inst'),lk=$('#instLk');
+const show=()=>{if(standalone)return;lk.style.display='';if(!localStorage.getItem('cbInstX'))bar.classList.add('on')};
+const share='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+const help=()=>{$('#ihB').innerHTML=ios?`<ol class="isteps"><li><i>1</i><span>Open this page in <b>Safari</b></span></li><li><i>2</i><span>Tap the Share button ${share}</span></li><li><i>3</i><span>Choose <b>Add to Home Screen</b></span></li><li><i>4</i><span>Tap <b>Add</b>. The app icon appears on your home screen.</span></li></ol>`:`<ol class="isteps"><li><i>1</i><span>Open the browser menu <b>⋮</b></span></li><li><i>2</i><span>Tap <b>Install app</b> or <b>Add to Home screen</b></span></li><li><i>3</i><span>Confirm. The app icon appears on your home screen.</span></li></ol>`;$('#ihelp').classList.add('open');$('#scrim').classList.add('on')};
+const install=async e=>{e&&e.preventDefault();if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted'){bar.classList.remove('on');lk.style.display='none'}}else help()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show()});
+addEventListener('appinstalled',()=>{bar.classList.remove('on');lk.style.display='none';toast('App installed')});
+$('#instGo').onclick=install;lk.onclick=install;$('#instX').onclick=()=>{bar.classList.remove('on');localStorage.setItem('cbInstX','1')};
+const ch=()=>{$('#ihelp').classList.remove('open')};$('#ihX').onclick=()=>{ch();closeAll()};$('#scrim').addEventListener('click',ch);
+show();
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+})();
 }
 </script>
 </body></html>
