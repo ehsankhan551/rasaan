@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 .trow h1{margin:0;font:400 28px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
 .prow{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
 .prow b{font-size:20px}
-.av{color:var(--ok);font-size:13px;font-weight:700}
+.av{color:var(--mut);font-size:13px;font-weight:700}
 .desc{color:var(--mut);margin:8px 0 4px}
 .lab{display:flex;justify-content:space-between;font-weight:700;margin:16px 0 8px}
 .lab span{color:var(--mut);font-weight:400}
@@ -180,7 +180,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 <div class="br"><b>Jeddah · Al Khalidiyyah</b><span>Prince Saud Al Faisal St</span></div>
 <div class="br"><b>Jeddah · Al Marwah</b><span>Hira St</span></div>
 </section>
-<p class="note">Prototype. Prices are read from a public menu photo and need confirming before launch.</p>
+<p class="note">Prototype. Burger and fries prices and calories are from the indicative menu; final costing to be confirmed. Drink prices, delivery fee and combo are placeholders.</p>
 </main>
 <section class="detail" id="detail" aria-label="Item details">
 <div class="dscroll">
@@ -192,7 +192,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 </div>
 <div class="dbody">
 <div class="trow"><h1 id="dName"></h1></div>
-<div class="prow"><b id="dPrice"></b><span class="av">Available</span></div>
+<div class="prow"><b id="dPrice"></b><span class="av" id="dCal"></span></div>
 <p class="desc" id="dDesc"></p>
 <div id="dOpts"></div>
 </div>
@@ -208,18 +208,24 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ched);outline-o
 <p class="out">Interactive prototype · swipe the platter, tap a burger, pick 1x1 to 5x5, check out</p>
 <script>
 {
-const SIZES=[['1x1',23],['2x2',33],['3x3',41],['4x4',51],['5x5',61]];
-const DESC='Classic burger with fresh beef ground daily, lettuce, tomato, your choice of onion, Cali sauce and American cheese on a fresh bun.';
+const SIZES=[['1x1',23,487,'Little 1x1'],['2x2',33,731,'Double 2x2'],['3x3',41,975,'Triple 3x3'],['4x4',51,1219,'Four Layer 4x4'],['5x5',61,1463,'Five Layer 5x5']];
+const BUNCAL=177;/* 2x2 on bun 731 cal vs lettuce wrap 554 cal */
+const NM=o=>o.wrap?'Lettuce Wrap '+SIZES[o.size][0]:SIZES[o.size][3];
+const CAL=(m,o)=>m.cat==='burgers'?SIZES[o.size][2]-(o.wrap?BUNCAL:0):m.cal;
+const COMBO=17;/* fresh cut fries 9 + soft drink 8 */
+const DESC='Old-fashioned burger with freshly ground Angus patties made daily, crisp lettuce, ripe tomatoes, fresh or caramelized onions, homemade Cali sauce and real American cheese on a fresh toasted bun.';
 const MENU=[
-{id:'b1',cat:'burgers',name:'Classic 1x1',size:0,desc:DESC},
-{id:'b2',cat:'burgers',name:'Double & Juicy 2x2',size:1,desc:DESC,tag:'Most loved'},
+{id:'b1',cat:'burgers',name:'Little 1x1',size:0,desc:DESC},
+{id:'b2',cat:'burgers',name:'Double 2x2',size:1,desc:DESC,tag:'Most loved'},
 {id:'b3',cat:'burgers',name:'Triple 3x3',size:2,desc:DESC},
-{id:'b4',cat:'burgers',name:'Big 4x4',size:3,desc:DESC},
-{id:'b5',cat:'burgers',name:'Monster 5x5',size:4,desc:DESC},
-{id:'f1',cat:'fries',name:'Fresh Fries',price:17,kind:'fries',top:'',desc:'Hand-picked potatoes, cut fresh every day and fried to order. Crisp outside, soft inside.'},
-{id:'f2',cat:'fries',name:'Cheese Fries',price:23,kind:'fries',top:'ched',desc:'Fresh-cut fries under warm cheddar sauce.'},
-{id:'f3',cat:'fries',name:'Cajun Bacon Cheese Fries',price:27,kind:'fries',top:'cajun',desc:'Cajun-spiced fries with beef bacon and cheddar sauce.'},
-{id:'f4',cat:'fries',name:'Cali Fries',price:27,kind:'fries',top:'cali',desc:'Fries with cheddar sauce, ranch and crispy onions.'},
+{id:'b4',cat:'burgers',name:'Four Layer 4x4',size:3,desc:DESC},
+{id:'b5',cat:'burgers',name:'Five Layer 5x5',size:4,desc:DESC},
+{id:'b6',cat:'burgers',name:'Lettuce Wrap 2x2',size:1,wrap:true,desc:'The 2x2 wrapped in crisp lettuce instead of a bun, with tomato, onion, Cali sauce and American cheese.'},
+{id:'f1',cat:'fries',name:'Fresh Cut Fries',price:9,cal:495,kind:'fries',top:'',desc:'Fresh potatoes, hand-picked every day and made to order. Crispy on the outside, fluffy on the inside.'},
+{id:'f5',cat:'fries',name:'Cajun Fries',price:9,cal:495,kind:'fries',top:'cajunp',desc:'Fresh cut fries tossed in Cajun seasoning.'},
+{id:'f2',cat:'fries',name:'Cheese Fries',price:17,cal:680,kind:'fries',top:'ched',desc:'Fresh cut fries under warm cheese sauce.'},
+{id:'f4',cat:'fries',name:'Cali Fries',price:23,cal:920,kind:'fries',top:'cali',desc:'Fresh cut fries with cheese sauce, ranch and crispy onions.'},
+{id:'f3',cat:'fries',name:'Cajun Bacon Cheese',price:27,cal:740,kind:'fries',top:'cajun',desc:'Cajun fries topped with bacon and cheese sauce.'},
 {id:'d1',cat:'drinks',name:'Soft Drink',price:8,kind:'cup',desc:'Ice-cold fountain soft drink.'},
 {id:'d2',cat:'drinks',name:'Water',price:3,kind:'bottle',desc:'Chilled bottled water.'}];
 const CATS=[['all','All'],['burgers','Burgers'],['fries','Fries'],['drinks','Drinks']];
@@ -235,8 +241,7 @@ function burgerSVG(o,ang){
 const L=[];const pr=o.patties??1;
 const wrap=o.wrap;
 L.push(wrap?'lw':'bb','sa');if(o.tomato!==false)L.push('to');if(o.lettuce!==false&&!wrap)L.push('le');
-for(let i=0;i<pr;i++)L.push('pa','ch');
-if(o.onion==='grilled')L.push('go');else if(o.onion!=='none')L.push('on');
+for(let i=0;i<pr;i++){L.push('pa','ch');if(i===0){if(o.onion==='caramelized')L.push('go');else if(o.onion!=='none')L.push('on')}}
 const H={bb:26,lw:16,sa:4,to:9,le:10,pa:20,ch:5,on:7,go:7};
 const D=wrap?30:60;
 let tot=D;for(const k of L)tot+=H[k];
@@ -247,7 +252,7 @@ const wavy=(t,b,rx,amp,fr,f,tf)=>{const ry=RY*rx/RX;let d=`M${f1(cx-rx)} ${t}`;f
 for(const k of L){const h=H[k],t=y-h,b=y;
 if(k==='bb')s+=cyl(t,b,RX,'url(#gBun)','#f6d6a0');
 else if(k==='lw'||k==='le')s+=wavy(t,b,RX*(k==='lw'?1.06:1.1),k==='lw'?6:4,9,'#4fae2f','#7fd04f');
-else if(k==='sa'){s+=cyl(t,b,RX*1.01,'#f0843a','#f59a55');for(const p of DRIP){const a=p+ang+.4;const sn=Math.sin(a);if(sn>.2)s+=`<ellipse cx="${f1(cx+RX*Math.cos(a))}" cy="${f1(b+RY*sn+4)}" rx="${f1(3.5*sn)}" ry="5" fill="#f0843a"/>`}}
+else if(k==='sa'){s+=cyl(t,b,RX*1.01,'#f2a08a','#f7b8a4');for(const p of DRIP){const a=p+ang+.4;const sn=Math.sin(a);if(sn>.2)s+=`<ellipse cx="${f1(cx+RX*Math.cos(a))}" cy="${f1(b+RY*sn+4)}" rx="${f1(3.5*sn)}" ry="5" fill="#f2a08a"/>`}}
 else if(k==='to'){s+=cyl(t,b,RX*.97,'#d8321c','#ff6a4d');}
 else if(k==='pa'){s+=cyl(t,b,RX*1.04,'url(#gPat)','#5a2f17');for(const [p,v] of SPECK){const a=p+ang,sn=Math.sin(a);if(sn>.15)s+=`<ellipse cx="${f1(cx+RX*1.04*Math.cos(a))}" cy="${f1(t+RY*sn+v*h)}" rx="${f1(3.4*sn)}" ry="1.8" fill="#8a5230"/>`}}
 else if(k==='ch'){s+=cyl(t,b,RX*1.08,'#ffbf1f','#ffd04d');DRIP.forEach((p,i)=>{const a=p+ang,sn=Math.sin(a);if(sn>.12){const x=cx+RX*1.08*Math.cos(a),yy=b+RY*sn,l=10+(i*7%12),w=8*sn;s+=`<path d="M${f1(x-w)} ${f1(yy-1)}Q${f1(x)} ${f1(yy+l*1.6)} ${f1(x+w)} ${f1(yy-1)}Z" fill="#ffbf1f"/>`}})}
@@ -264,10 +269,11 @@ let s=`<ellipse cx="150" cy="282" rx="96" ry="12" fill="rgba(0,0,0,.28)"/>`;
 const st=Array.from({length:16},(_,i)=>{const a=i/16*TAU+ang;return [a,Math.sin(a)]}).sort((p,q)=>p[1]-q[1]);
 st.forEach(([a,sn],i)=>{const x=150+62*Math.cos(a),yy=70+((i*37)%30)-sn*8;s+=`<rect x="${f1(x-7)}" y="${f1(yy)}" width="14" height="110" rx="3" fill="${sn>0?'#ffcf3f':'#e9b22a'}" stroke="#cf9419" stroke-width="1.2"/>`});
 if(top==='ched'||top==='cajun'||top==='cali')s+=`<path d="M70 98Q95 128 115 96T160 100T205 94T235 104L230 130Q150 150 74 130Z" fill="#ffb81c"/>`;
+if(top==='cajun'||top==='cajunp')s+=`<g fill="#c4431a">${Array.from({length:40},(_,i)=>`<circle cx="${f1(84+((i*53)%132))}" cy="${f1(70+((i*37)%70))}" r="1.8"/>`).join('')}</g>`;
 if(top==='cajun'){for(let i=0;i<14;i++){const a=i*1.7+ang;s+=`<rect x="${f1(150+60*Math.cos(a))}" y="${f1(100+10*Math.sin(a*2))}" width="11" height="5" rx="2" fill="#8c2b14" transform="rotate(${i*23} ${f1(150+60*Math.cos(a))} 100)"/>`}s+=`<g fill="#c4431a">${Array.from({length:30},(_,i)=>`<circle cx="${f1(80+((i*53)%140))}" cy="${f1(92+((i*29)%30))}" r="1.6"/>`).join('')}</g>`}
 if(top==='cali'){s+=`<path d="M85 108Q110 92 130 110T175 106T220 112" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/>`;for(let i=0;i<12;i++){const a=i*.9+ang;s+=`<path d="M${f1(150+55*Math.cos(a))} ${f1(96+(i%3)*6)}q6 -6 12 0" fill="none" stroke="#a5621f" stroke-width="3" stroke-linecap="round"/>`}}
-s+=`<path d="M62 125Q150 150 238 125L214 272Q150 282 86 272Z" fill="url(#gBox)"/><path d="M62 125Q150 150 238 125" fill="none" stroke="#7d0000" stroke-width="3"/>`;
-s+=`<text x="150" y="205" font-family="Pacifico,cursive" font-size="26" fill="#fff" text-anchor="middle">California</text><text x="150" y="232" font-family="Anton,Impact" font-size="16" letter-spacing="4" fill="#fff" text-anchor="middle">BURGER</text>`;
+s+=`<path d="M52 140Q150 162 248 140L222 262Q150 274 78 262Z" fill="url(#gCup)" stroke="#d6d0ca" stroke-width="2"/><path d="M52 140Q150 162 248 140" fill="none" stroke="#bdb6af" stroke-width="2"/>`;
+s+=`<text x="150" y="214" font-family="Anton,Impact" font-size="24" letter-spacing="2" fill="#151515" text-anchor="middle">FRESH<tspan fill="#cc0000">CUT</tspan></text><text x="150" y="236" font-family="Pacifico,cursive" font-size="13" fill="#cc0000" text-anchor="middle">fries</text>`;
 return `<svg viewBox="0 30 300 266" aria-hidden="true">${s}</svg>`}
 function cupSVG(kind,ang){
 let s=`<ellipse cx="150" cy="282" rx="80" ry="11" fill="rgba(0,0,0,.28)"/>`;
@@ -279,8 +285,9 @@ for(let i=0;i<10;i++){const a=i/10*TAU+ang,sn=Math.sin(a);if(sn<.05)continue;con
 s+=`<rect x="92" y="150" width="116" height="46" rx="6" fill="#fff"/><text x="150" y="178" font-family="Pacifico" font-size="18" fill="#cc0000" text-anchor="middle">California</text>`;
 s+=`<ellipse cx="150" cy="80" rx="76" ry="14" fill="#f1ede9" stroke="#cfc8c1" stroke-width="2"/>`;
 return `<svg viewBox="0 10 300 286" aria-hidden="true">${s}</svg>`}
-function art(it,ang,o){o=o||{};if(it.cat==='burgers')return burgerSVG({patties:(o.size??it.size)+1,...o},ang);if(it.kind==='fries')return friesSVG(it.top,ang);return cupSVG(it.kind,ang)}
+function art(it,ang,o){o=o||{};if(it.cat==='burgers')return burgerSVG({patties:(o.size??it.size)+1,wrap:!!it.wrap,...o},ang);if(it.kind==='fries')return friesSVG(it.top,ang);return cupSVG(it.kind,ang)}
 const basePrice=it=>it.cat==='burgers'?SIZES[it.size][1]:it.price;
+const calTxt=n=>n?n.toLocaleString('en')+' cal':'';
 /* state */
 let cat='all',q='',rot=0,vel=0,raf=0,dragging=false,items=[],cart=[],favs=new Set();
 try{cart=JSON.parse(localStorage.getItem('tcb-cart')||'[]')}catch(e){cart=[]}
@@ -291,7 +298,7 @@ chips.innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k===cat
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));buildRing();renderList()});
 /* turntable */
 const stage=$('#stage'),ring=$('#ring');
-function buildRing(){items=MENU.filter(m=>cat==='all'?m.cat==='burgers'||m.id==='f2'||m.id==='d1':m.cat===cat);rot=0;vel=0;
+function buildRing(){items=MENU.filter(m=>cat==='all'?(m.cat==='burgers'&&!m.wrap)||m.id==='f4'||m.id==='d1'||m.id==='b6':m.cat===cat);rot=0;vel=0;
 ring.innerHTML=items.map((it,i)=>`<div class="ti" data-i="${i}"><span class="tag">${sar(basePrice(it))}</span><div class="art"></div></div>`).join('');
 $('#dots').innerHTML=items.map(()=>'<i></i>').join('');items.forEach(it=>it._a=99);place()}
 const step=()=>TAU/items.length;
@@ -322,29 +329,28 @@ new ResizeObserver(()=>place()).observe(stage);
 $('#explore').onclick=()=>$('#menuTop').scrollIntoView({behavior:reduce?'auto':'smooth'});
 /* list */
 function renderList(){const L=MENU.filter(m=>(cat==='all'||m.cat===cat)&&m.name.toLowerCase().includes(q));
-$('#list').innerHTML=L.length?L.map(m=>`<div class="row" data-id="${m.id}" role="button" tabindex="0">${art(m,.6)}<div><h3>${m.name}</h3><p>${m.tag?m.tag+' · ':''}${m.desc}</p></div><div><b>${sar(basePrice(m))}</b><button class="plus" data-q="${m.id}" aria-label="Quick add ${m.name}">+</button></div></div>`).join(''):`<p class="empty">Nothing matches “${q.replace(/[<>&"]/g,'')}”. Try “fries” or “5x5”.</p>`}
+$('#list').innerHTML=L.length?L.map(m=>`<div class="row" data-id="${m.id}" role="button" tabindex="0">${art(m,.6)}<div><h3>${m.name}</h3><p>${[m.tag,calTxt(CAL(m,defOpts(m)))].filter(Boolean).join(' · ')}${m.cat==='drinks'?'':' · '}${m.desc}</p></div><div><b>${sar(basePrice(m))}</b><button class="plus" data-q="${m.id}" aria-label="Quick add ${m.name}">+</button></div></div>`).join(''):`<p class="empty">Nothing matches “${q.replace(/[<>&"]/g,'')}”. Try “fries” or “5x5”.</p>`}
 $('#list').addEventListener('click',e=>{const p=e.target.closest('.plus');if(p){const m=MENU.find(x=>x.id===p.dataset.q);addToCart(m,defOpts(m),1);toast(m.name+' added');return}const r=e.target.closest('.row');if(r)openDetail(MENU.find(x=>x.id===r.dataset.id))});
 $('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row'))e.target.click()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderList()});
 /* detail */
 let cur=null,opts={},dAng=.5,dVel=0,dRaf=0,spinIdle=true;
-const defOpts=m=>m.cat==='burgers'?{size:m.size,onion:'raw',wrap:false,tomato:true,lettuce:true,combo:false}:{large:false};
-function unit(m,o){if(m.cat==='burgers')return SIZES[o.size][1]+(o.combo?25:0);return m.price+(o.large?(m.kind==='fries'?6:3):0)}
-const optText=(m,o)=>m.cat==='burgers'?[SIZES[o.size][0],o.wrap?'Lettuce wrap':'Bun',o.onion==='none'?'No onion':o.onion==='grilled'?'Grilled onion':'Raw onion',o.tomato?'':'No tomato',o.lettuce||o.wrap?'':'No lettuce',o.combo?'+ Fries & drink':''].filter(Boolean).join(' · '):(o.large?'Large':'Regular');
+const defOpts=m=>m.cat==='burgers'?{size:m.size,onion:'fresh',wrap:!!m.wrap,tomato:true,lettuce:true,combo:false}:{};
+function unit(m,o){if(m.cat==='burgers')return SIZES[o.size][1]+(o.combo?COMBO:0);return m.price}
+const optText=(m,o)=>m.cat==='burgers'?[SIZES[o.size][0],o.wrap?'Lettuce wrap':'Bun',o.onion==='none'?'No onion':o.onion==='caramelized'?'Caramelized onion':'Fresh onion',o.tomato?'':'No tomato',o.lettuce||o.wrap?'':'No lettuce',o.combo?'+ Fries & drink':''].filter(Boolean).join(' · '):(calTxt(m.cal)||'');
 function seg(key,label,vals,note){return `<div class="lab">${label}${note?`<span>${note}</span>`:''}</div><div class="sw${key==='size'?' sz':''}" data-k="${key}">${vals.map(([v,t,sm])=>`<button data-v='${JSON.stringify(v)}' aria-pressed="${JSON.stringify(opts[key])===JSON.stringify(v)}">${t}${sm?`<small>${sm}</small>`:''}</button>`).join('')}</div>`}
 function renderOpts(){const m=cur;let h='';
 if(m.cat==='burgers'){h+=seg('size','Size',SIZES.map(([t,p],i)=>[i,t,sar(p)]),'patties x cheese');
 h+=seg('wrap','Style',[[false,'Fresh bun'],[true,'Lettuce wrap']]);
-h+=seg('onion','Onion',[['raw','Raw'],['grilled','Grilled'],['none','None']]);
+h+=seg('onion','Onion',[['fresh','Fresh'],['caramelized','Caramelized'],['none','None']]);
 h+=seg('tomato','Tomato',[[true,'Yes'],[false,'No']]);
 if(!opts.wrap)h+=seg('lettuce','Lettuce',[[true,'Yes'],[false,'No']]);
-h+=seg('combo','Make it a combo',[[false,'Burger only'],[true,'+ Fries & drink','+ SAR 25']])}
-else h+=seg('large','Size',[[false,'Regular'],[true,'Large',m.kind==='fries'?'+ SAR 6':'+ SAR 3']]);
+h+=seg('combo','Make it a combo',[[false,'Burger only'],[true,'+ Fries & drink','+ '+sar(COMBO)]])}
 $('#dOpts').innerHTML=h;updPrice()}
-function updPrice(){const p=unit(cur,opts);$('#dPrice').textContent=sar(p);const a=$('#addBtn');if(!a.classList.contains('done'))a.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg> Add to cart · ${sar(p)}`}
+function updPrice(){const p=unit(cur,opts);$('#dPrice').textContent=sar(p);$('#dCal').textContent=calTxt(CAL(cur,opts));const a=$('#addBtn');if(!a.classList.contains('done'))a.innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg> Add to cart · ${sar(p)}`}
 function drawD(){$('#dsvg').innerHTML=art(cur,dAng,cur.cat==='burgers'?{...opts,flag:true}:{})}
 $('#dOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.k;opts[k]=JSON.parse(b.dataset.v);
-if(k==='size'){$('#dName').textContent=['Classic 1x1','Double & Juicy 2x2','Triple 3x3','Big 4x4','Monster 5x5'][opts.size]}
+if(cur.cat==='burgers')$('#dName').textContent=NM(opts);
 renderOpts();drawD()});
 function openDetail(m){cur=m;opts=defOpts(m);dAng=.5;spinIdle=!reduce;$('#dName').textContent=m.name;$('#dDesc').textContent=m.desc;$('#instant').hidden=true;
 $('#dFav').setAttribute('aria-pressed',favs.has(m.id));const a=$('#addBtn');a.classList.remove('done');renderOpts();drawD();$('#detail').classList.add('open');$('#detail .dscroll').scrollTop=0;dLoop()}
@@ -368,7 +374,7 @@ function totals(){const s=sub(),fee=mode==='delivery'?(s>=100?0:9):0,vat=Math.ro
 function renderSheet(){const b=$('#sbody');
 if(step2==='cart'){$('#shT').textContent='Your order';if(!cart.length){b.innerHTML='<p class="empty">Your cart is empty. Spin the platter and pick something juicy.</p><button class="big" id="goShop">Browse the menu</button>';return}
 const T=totals();
-b.innerHTML=cart.map((c,i)=>{const m=MENU.find(x=>x.id===c.id);return `<div class="ci">${art(m,.6,m.cat==='burgers'?c.o:{})}<div><h4>${m.cat==='burgers'?['Classic 1x1','Double & Juicy 2x2','Triple 3x3','Big 4x4','Monster 5x5'][c.o.size]:m.name}</h4><p>${optText(m,c.o)}</p><p><b>${sar(unit(m,c.o)*c.qty)}</b></p></div><div class="qty"><button data-d="-1" data-i="${i}" aria-label="Less">−</button><b>${c.qty}</b><button data-d="1" data-i="${i}" aria-label="More">+</button></div></div>`}).join('')+
+b.innerHTML=cart.map((c,i)=>{const m=MENU.find(x=>x.id===c.id);return `<div class="ci">${art(m,.6,m.cat==='burgers'?c.o:{})}<div><h4>${m.cat==='burgers'?NM(c.o):m.name}</h4><p>${optText(m,c.o)}</p><p><b>${sar(unit(m,c.o)*c.qty)}</b></p></div><div class="qty"><button data-d="-1" data-i="${i}" aria-label="Less">−</button><b>${c.qty}</b><button data-d="1" data-i="${i}" aria-label="More">+</button></div></div>`}).join('')+
 `<div class="sw" data-mode style="margin-top:14px"><button data-m="delivery" aria-pressed="${mode==='delivery'}">Delivery</button><button data-m="pickup" aria-pressed="${mode==='pickup'}">Pickup</button></div>
 <div class="tot"><span>Subtotal</span><span>${sar(T.s)}</span><span>Delivery${mode==='delivery'&&T.fee===0?' (free over SAR 100)':''}</span><span>${sar(T.fee)}</span><b>Total incl. VAT</b><b style="text-align:right">${sar(T.t)}</b></div><button class="big" id="toCo">Checkout · ${sar(T.t)}</button>`}
 else if(step2==='checkout'){$('#shT').textContent='Checkout';const T=totals();
@@ -392,7 +398,7 @@ function openSheet(s){step2=cart.length&&s==='checkout'?'checkout':'cart';render
 function closeAll(){$('#sheet').classList.remove('open');$('#chat').classList.remove('open');$('#scrim').classList.remove('on')}
 $('#bagBtn').onclick=()=>openSheet('cart');$('#shX').onclick=closeAll;$('#scrim').onclick=closeAll;$('#chX').onclick=closeAll;
 /* chat */
-const QA=[['What are your hours?','We are open every day from 1 PM to 1 AM.'],['What does 2x2 mean?','Two beef patties and two slices of American cheese. Sizes go up to 5x5.'],['Can I get it without a bun?','Yes, every burger comes as a lettuce wrap too. Pick it on the burger page.'],['Where are you?','Two branches in Riyadh and three in Jeddah. They are listed at the bottom of the menu.']];
+const QA=[['What are your hours?','We are open every day from 1 PM to 1 AM.'],['What does 2x2 mean?','Two Angus patties and two slices of American cheese. Sizes run from the Little 1x1 up to 5x5.'],['Can I get it without a bun?','Yes, every burger comes as a lettuce wrap too. Pick it on the burger page.'],['Where are you?','Two branches in Riyadh and three in Jeddah. They are listed at the bottom of the menu.']];
 $('#qr').innerHTML=QA.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');
 $('#qr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [qq,aa]=QA[+b.dataset.i];const ms=$('#msgs');const me=document.createElement('div');me.className='m me';me.textContent=qq;ms.append(me);setTimeout(()=>{const th=document.createElement('div');th.className='m them';th.textContent=aa;ms.append(th);th.scrollIntoView({block:'nearest'})},reduce?0:500)});
 const openChat=()=>{$('#chat').classList.add('open');$('#scrim').classList.add('on')};
