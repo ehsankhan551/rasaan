@@ -1,4 +1,4 @@
-const V='cb-v5';
+const V='cb-v6';
 const SHELL=['/','/index.html','/app.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/img/cover.webp',
  ...['b1','b2','b3','b4','b5','b6','f1','f2','f3','f4','f5'].map(k=>`/img/${k}.webp`)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
