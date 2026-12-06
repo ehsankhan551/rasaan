@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The California Burger · App</title>
+<script src="/i18n-ar.js"></script><script src="/i18n.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f4f1">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -290,6 +291,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .toast{position:absolute;z-index:90;left:50%;top:calc(16px + var(--st));transform:translate(-50%,-30px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:22px;font-size:14px;font-weight:600;opacity:0;transition:.35s var(--ez);pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cb.lg{font:800 17px/1 Tajawal,"Plus Jakarta Sans",sans-serif}
 </style></head><body>
 <div class="app" id="app">
 
@@ -303,7 +305,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <main class="view" id="vHome">
 <header class="hdr">
 <button class="who" id="branchBtn" aria-label="Choose pickup branch"><img src="icons/icon-192.png" alt=""><span><small>Pickup from</small><b><span id="brName"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></b></span></button>
-<button class="cb" id="chatBtn" aria-label="Chat with us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+<button class="cb lg" id="langBtn" type="button" translate="no" aria-label="العربية">ع</button><button class="cb" id="chatBtn" aria-label="Chat with us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
 <button class="cb" id="bagTop" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><i class="cnt"></i></button>
 </header>
 <h1 class="hi">Hungry? <span>Stack it high.</span></h1>
@@ -361,6 +363,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{const lb=document.getElementById('langBtn');const ar=window.CB_LANG==='ar';lb.textContent=ar?'EN':'ع';lb.setAttribute('aria-label',ar?'English':'العربية');lb.onclick=()=>cbSetLang(ar?'en':'ar')}
 const SIZES=[['1x1',23,487,'Little 1x1'],['2x2',33,731,'Double 2x2'],['3x3',41,975,'Triple 3x3'],['4x4',51,1219,'Four Layer 4x4'],['5x5',61,1463,'Five Layer 5x5']];
 const BUNCAL=177,COMBO=17,FEE=9,FREE=100;
 const DESC='Old-fashioned burger with freshly ground Angus patties made daily, crisp lettuce, ripe tomatoes, fresh or caramelized onions, homemade Cali sauce and real American cheese on a fresh toasted bun.';
@@ -409,7 +412,7 @@ $('#arc').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)re
 arcPos();
 const plusI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const cardH=(m,i)=>{const o=defOpts(m);return `<article class="card rv" data-id="${m.id}" style="transition-delay:${(i%2)*90}ms" tabindex="0" role="button" aria-label="${m.name}, SAR ${unit(m,o)}">${m.tag?`<span class="tg">${m.tag}</span>`:''}<div class="ph"><img src="${P(photo(m))}" alt="" loading="lazy"></div><h3>${m.name}</h3><p>${m.sub} · ${calOf(m,o)} cal</p><div class="ft"><span class="pr">${PR(unit(m,o))}</span><button class="plus" data-q="${m.id}" aria-label="Add ${m.name} to cart">${plusI}</button></div></article>`};
-function renderGrid(){const L=MENU.filter(m=>(cat==='all'||m.cat===cat)&&(m.name+' '+m.sub).toLowerCase().includes(q));
+function renderGrid(){const L=MENU.filter(m=>(cat==='all'||m.cat===cat)&&(m.name+' '+m.sub+' '+cbTr(m.name)+' '+cbTr(m.sub)).toLowerCase().includes(q));
 $('#secT').textContent=q?'Results':cat==='all'?'Popular now':CATS.find(c=>c[0]===cat)[1];$('#secN').textContent=L.length+(L.length===1?' item':' items');
 $('#grid').innerHTML=L.length?L.map(cardH).join(''):`<p class="empty">Nothing matches “${q.replace(/[<>&"]/g,'')}”. Try “fries” or “5x5”.</p>`}
 renderGrid();
