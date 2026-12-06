@@ -52,6 +52,20 @@ h1,h2,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.
 .lang{width:46px;height:46px;border-radius:50%;background:var(--chip);font:700 17px/1 Tajawal,"DM Sans",sans-serif;display:grid;place-items:center;transition:transform .3s var(--ez),background .2s}.lang:hover{background:#e9e3dd;transform:rotate(-8deg)}
 [dir=rtl] .hero h1 .hl{padding-bottom:.12em}[dir=rtl] .hero h1{font-size:clamp(46px,6.4vw,96px)}[dir=rtl] .pbg,[dir=rtl] .imw,[dir=rtl] .sbg{font-weight:900}
 [dir=rtl] .toast{direction:rtl}[dir=rtl] .parw.l{left:auto}
+.film{position:relative;height:min(86vh,760px);min-height:460px;overflow:hidden;background:#0d0a08;color:#fff;isolation:isolate}
+.film video,.film .fpo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.film::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,8,6,.86) 0%,rgba(10,8,6,.5) 34%,rgba(10,8,6,0) 60%),linear-gradient(0deg,rgba(10,8,6,.7),rgba(10,8,6,0) 40%)}
+.film .wrap{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:64px}
+.film .kick{color:var(--ched)}
+.film h2{font:400 clamp(44px,7vw,96px)/.92 Anton,sans-serif;text-transform:uppercase;margin:0 0 16px;max-width:9ch}
+.film p.fs{max-width:36ch;color:#d9d0c8;font-size:17px;line-height:1.55;margin:0 0 26px}
+.film .fr{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.film .snd{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.film .fb{position:absolute;top:22px;right:24px;font:700 11px/1 "DM Sans";letter-spacing:.18em;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px}
+.film .fb i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pls 1.6s infinite}
+@keyframes pls{50%{opacity:.25}}
+[dir=rtl] .film::before{transform:scaleX(-1)}
+@media(max-width:720px){.film{height:78vh}.film::before{background:linear-gradient(0deg,rgba(10,8,6,.92) 8%,rgba(10,8,6,.35) 55%,rgba(10,8,6,0) 80%)}.film .wrap{padding-bottom:40px}.film video{object-position:58% 50%}}
 @media(max-width:980px){.links{display:none}.burger{display:grid;place-items:center;width:46px;height:46px}.top .btn{display:none}}
 @media(max-width:520px){.view a span{display:none}.top .wrap{gap:10px}}
 .drawer{position:fixed;inset:72px 0 auto;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none;z-index:49;box-shadow:0 20px 30px rgba(0,0,0,.08)}
@@ -332,6 +346,12 @@ footer .logo b{font-size:30px}footer .logo{text-align:left;display:inline-block}
 
 <div class="strip" aria-hidden="true"><div><span>1x1 <i>★</i></span><span>2x2 <i>★</i></span><span>3x3 <i>★</i></span><span>4x4 <i>★</i></span><span>5x5 <i>★</i></span><span>Cali fries <i>★</i></span><span>Fresh cut daily <i>★</i></span><span>Lettuce wrap <i>★</i></span><span>1x1 <i>★</i></span><span>2x2 <i>★</i></span><span>3x3 <i>★</i></span><span>4x4 <i>★</i></span><span>5x5 <i>★</i></span><span>Cali fries <i>★</i></span><span>Fresh cut daily <i>★</i></span><span>Lettuce wrap <i>★</i></span></div></div>
 
+<section class="film" id="film" aria-label="The Double 2x2 on the grill">
+<video id="fVid" muted loop playsinline preload="metadata" poster="video/double-film.jpg"><source src="video/double-film.mp4" type="video/mp4"></video>
+<span class="fb"><i></i>HOT OFF THE GRILL</span>
+<div class="wrap"><p class="kick">The Double 2x2</p><h2>Melted. Stacked. Yours.</h2><p class="fs">Two fresh-pressed patties, two slices of real American cheese, crisp lettuce and our house Cali sauce. Made the moment you order.</p>
+<div class="fr"><a class="btn" href="#item=b2" data-film="b2">Order the Double · SAR 33</a></div></div></section>
+
 <section class="s" id="menu"><div class="wrap">
 <div class="sh2"><div><p class="kick">The menu</p><h2>Burgers & fries</h2></div>
 <div class="tabs" id="tabs"><button data-c="all" aria-pressed="true">All</button><button data-c="burgers" aria-pressed="false">Burgers</button><button data-c="fries" aria-pressed="false">Fries</button></div></div>
@@ -492,6 +512,10 @@ const top=$('.top'),prog=$('#prog');const onS=()=>{const y=scrollY,h=document.do
 /* card spotlight */
 document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.closest('.card .ph');if(!ph)return;const r=ph.getBoundingClientRect();ph.style.setProperty('--mx',(e.clientX-r.left)+'px');ph.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 /* scroll reveal */
+/* film: plays only while on screen, never with sound */
+(()=>{const v=document.getElementById('fVid');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
+document.querySelector('[data-film]').addEventListener('click',e=>{e.preventDefault();openItem('b2',null)})})();
 const RVS='.sh2,.card,.val,.way,.loc,.panel,.cover,.sv,.stack .wrap>div:last-child,.about .wrap>div>h2,.about .wrap>div>p,footer .wrap>*';
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;rvIO.unobserve(el);el.classList.add('vis');setTimeout(()=>{el.classList.remove('rv','vis');el.style.transitionDelay=''},1700)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 const rvScan=()=>{if(reduce)return;$$(RVS).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const sib=[...el.parentNode.children].filter(x=>x.matches(RVS)),i=sib.indexOf(el);el.style.transitionDelay=((i%4)*90)+'ms';el.classList.add('rv');rvIO.observe(el)})};

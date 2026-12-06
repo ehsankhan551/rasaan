@@ -63,6 +63,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .srch{display:flex;align-items:center;gap:10px;margin:0 20px;height:54px;padding:0 18px;border-radius:27px;background:var(--s);box-shadow:var(--sh);color:var(--mut)}
 .srch svg{width:20px;flex:none}
 .srch input{flex:1;border:0;background:none;font:500 16px "Plus Jakarta Sans";color:var(--ink);outline:0}
+.film{position:relative;display:block;margin:16px 20px 0;height:210px;border-radius:26px;overflow:hidden;background:#0d0a08;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.02)}
+.film::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,8,6,.88) 6%,rgba(10,8,6,.2) 55%,rgba(10,8,6,0))}
+.film .fl2{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.film small{display:flex;align-items:center;gap:6px;font:800 10px/1 "Plus Jakarta Sans";letter-spacing:.16em;color:#ffbf1f;margin-bottom:6px}
+.film small i{width:7px;height:7px;border-radius:50%;background:#e02020;animation:pls 1.6s infinite}
+@keyframes pls{50%{opacity:.25}}
+.film b{display:block;font:800 26px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.film .go2{flex:none;height:38px;padding:0 16px;border-radius:19px;background:#cc0000;font:700 13px/38px "Plus Jakarta Sans";white-space:nowrap}
 .inst{display:none;align-items:center;gap:12px;margin:12px 20px 0;padding:10px 10px 10px 12px;border-radius:20px;background:#121110;color:#fff}
 .inst.on{display:flex}.inst img{width:38px;height:38px;border-radius:10px}.inst div{flex:1;line-height:1.25}.inst b{display:block;font-size:13px}.inst small{opacity:.6;font-size:12px}
 .inst .ib{height:36px;padding:0 14px;border-radius:18px;background:#fff;color:#111;font-weight:800;font-size:13px}.inst .x{opacity:.5;padding:6px;font-size:15px}
@@ -314,6 +323,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <div class="dots" id="dots"></div></section>
 <nav class="arc" id="arc" aria-label="Categories"></nav>
 <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search burgers and fries" aria-label="Search menu"></label>
+<a class="film" id="film" href="#item=b2" aria-label="Double 2x2, view details"><video id="fVid" muted loop playsinline preload="metadata" poster="video/double-melt.jpg"><source src="video/double-melt.mp4" type="video/mp4"></video><div class="fl2"><div><small><i></i>HOT OFF THE GRILL</small><b>Double 2x2</b></div><span class="go2">Order · SAR 33</span></div></a>
 <div class="inst" id="inst"><img src="icons/icon-192.png" alt=""><div><b>Get the app</b><small>Free · adds to your home screen</small></div><button class="ib" id="instGo">Install</button><button class="x" id="instX" aria-label="Dismiss">✕</button></div>
 <div class="sec"><h2 id="secT">Popular now</h2><span id="secN"></span></div>
 <div class="grid" id="grid"></div>
@@ -487,6 +497,8 @@ if(h==='saved'){renderSaved();show('saved');return}
 if(h==='orders'){renderOrders();show('orders');return}
 if(h==='done'&&$('#obody').innerHTML){show('done');return}
 show('home');requestAnimationFrame(place)}
+(()=>{const v=document.getElementById('fVid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.3}).observe(v)})();
 addEventListener('hashchange',route);
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;if(g)location.hash=g;else history.replaceState(null,'',location.pathname+location.search),route()});
 let navDepth=0;addEventListener('hashchange',()=>navDepth++);

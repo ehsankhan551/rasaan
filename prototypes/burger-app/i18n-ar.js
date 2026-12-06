@@ -71,7 +71,7 @@ window.CB_AR={
 "Company":"الشركة","Catering":"المناسبات","Prices in SAR, VAT included.":"الأسعار بالريال السعودي شاملة الضريبة.","Chat on WhatsApp":"تواصل على واتساب","WhatsApp":"واتساب","WhatsApp +966 55 589 3423":"واتساب 3423 589 55 966+",
 "Instagram":"إنستقرام","TikTok":"تيك توك","Snapchat":"سناب شات","YouTube":"يوتيوب","Facebook":"فيسبوك","X":"إكس",
 /* item pop-up + detail */
-"Close":"إغلاق","↔ DRAG TO TURN":"↔ اسحب للتدوير","Drag to turn the burger":"اسحب لتدوير البرجر","4.6 on Google":"4.6 على Google","SAR":"ر.س",
+"Close":"إغلاق","↔ DRAG TO TURN":"↔ اسحب للتدوير","Drag to turn the burger":"اسحب لتدوير البرجر","4.6 on Google":"4.6 على Google","SAR":"ر.س","HOT OFF THE GRILL":"طازج من الشواية","The Double 2x2":"دبل 2x2","Melted. Stacked. Yours.":"ذايبة. مرصوصة. لك.","Two fresh-pressed patties, two slices of real American cheese, crisp lettuce and our house Cali sauce. Made the moment you order.":"شريحتين لحم طازجة، شريحتين جبنة أمريكية حقيقية، خس مقرمش وصوص كالي الخاص فينا. تنعمل لحظة طلبك.","Order the Double":"اطلب الدبل","Order":"اطلب","Double 2x2":"دبل 2x2","The Double 2x2 on the grill":"الدبل 2x2 على الشواية",
 "Price":"السعر","Calories":"السعرات","Patties / cheese":"لحم / جبن","Portion":"الحجم","Regular":"عادي",
 "Choose your stack":"اختر الطبقات","patties × cheese":"لحم × جبن","Bun":"الخبز","Toasted bun":"خبز محمّص","Onion":"البصل","Fresh":"طازج","Caramelized":"مكرمل","No onion":"بدون بصل",
 "Fresh toppings":"إضافات طازجة","tap to remove":"اضغط للإزالة","Tomato":"طماطم","Lettuce":"خس","Make it a combo":"خلّها وجبة","Fries & soft drink":"بطاطس ومشروب غازي","Fresh cut fries and a drink":"بطاطس طازجة ومشروب",
