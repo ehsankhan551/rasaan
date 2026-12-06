@@ -503,7 +503,7 @@ if(h==='done'&&$('#obody').innerHTML){show('done');return}
 show('home');requestAnimationFrame(place)}
 (()=>{const v=document.getElementById('fVid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.3}).observe(v)})();
-const VID={b2:'double-glow',b3:'triple-turn',b4:'stack-up',b6:'wrap',f1:'fries-pour'};
+const VID={b1:'little-1x1',b2:'double-glow',b3:'triple-turn',b4:'stack-up',b5:'five-5x5',b6:'wrap',f1:'fries-pour',f2:'cheese-fries',f3:'cajun-bacon',f4:'cali-fries'};
 (()=>{const h=document.querySelector('.dhero'),v=$('#dVid'),b=$('#dPlay');
 const on=x=>{h.classList.toggle('vid',x);b.querySelector('span').textContent=x?'PHOTO':'WATCH';if(x)v.play().catch(()=>{});else v.pause()};
 b.onclick=e=>{e.stopPropagation();on(!h.classList.contains('vid'))};

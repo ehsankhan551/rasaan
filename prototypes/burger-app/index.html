@@ -70,8 +70,10 @@ h1,h2,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.
 .imv.vid .imvid{opacity:1}.imv.vid .imhint{opacity:0}
 .implay{position:absolute;z-index:3;left:18px;bottom:16px;display:none;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:18px;border:1px solid rgba(255,255,255,.3);background:rgba(20,17,16,.55);backdrop-filter:blur(8px);color:#fff;font:700 12px/1 "DM Sans";letter-spacing:.08em;cursor:pointer}
 .implay.has{display:inline-flex}[dir=rtl] .implay{left:auto;right:18px}
-.stack{position:relative;isolation:isolate}.stkv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.28;pointer-events:none}
-.stack::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--char) 0,rgba(16,13,12,.4) 45%,var(--char) 100%)}
+.sxv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity .8s;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%)}
+.sv.play .sxv{opacity:1}.sv .sbg{transition:opacity .5s}.sv.play .sbg{opacity:0}.sv .sfl{transition:opacity .6s}.sv.play .sfl{opacity:0}
+.sxr{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:700 11px/1 "DM Sans";letter-spacing:.12em;cursor:pointer;transition:opacity .3s}
+.sv.play .sxr{opacity:0;pointer-events:none}
 @media(max-width:980px){.links{display:none}.burger{display:grid;place-items:center;width:46px;height:46px}.top .btn{display:none}}
 @media(max-width:520px){.view a span{display:none}.top .wrap{gap:10px}}
 .drawer{position:fixed;inset:72px 0 auto;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none;z-index:49;box-shadow:0 20px 30px rgba(0,0,0,.08)}
@@ -364,8 +366,8 @@ footer .logo b{font-size:30px}footer .logo{text-align:left;display:inline-block}
 <div class="grid" id="grid"></div>
 </div></section>
 
-<section class="s stack" id="stack"><video class="stkv" id="stkV" muted loop playsinline preload="none" poster="video/stack-up.jpg"><source src="video/stack-up.mp4" type="video/mp4"></video><div class="wrap">
-<div class="sv"><span class="sbg" id="sBg" aria-hidden="true">2x2</span><div class="sfl"><img id="sImg" src="img/b2.webp" alt="Double 2x2 burger"></div></div>
+<section class="s stack" id="stack"><div class="wrap">
+<div class="sv"><span class="sbg" id="sBg" aria-hidden="true">2x2</span><video class="sxv" id="sxV" muted playsinline preload="none" poster="video/exploded-stack.jpg"><source src="video/exploded-stack.mp4" type="video/mp4"></video><button class="sxr" id="sxR" type="button" aria-label="Watch it build"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>WATCH IT BUILD</span></button><div class="sfl"><img id="sImg" src="img/b2.webp" alt="Double 2x2 burger"></div></div>
 <div>
 <p class="kick" style="color:var(--ched)">Build your stack</p>
 <h2>How high do you go?</h2>
@@ -522,7 +524,7 @@ document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.
 (()=>{const v=document.getElementById('fVid');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
 document.querySelector('[data-film]').addEventListener('click',e=>{e.preventDefault();openItem('b2',null)})})();
-const VID={b2:'double-glow',b3:'triple-turn',b4:'stack-up',b6:'wrap',f1:'fries-pour'};
+const VID={b1:'little-1x1',b2:'double-glow',b3:'triple-turn',b4:'stack-up',b5:'five-5x5',b6:'wrap',f1:'fries-pour',f2:'cheese-fries',f3:'cajun-bacon',f4:'cali-fries'};
 /* item films: play over the photo when an item has one */
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,iv=$('#imv'),v=$('#imVid'),b=$('#imPlay');let t=0;
 const on=x=>{iv.classList.toggle('vid',x);b.querySelector('span').textContent=x?'PHOTO':'WATCH';if(x)v.play().catch(()=>{});else v.pause()};
@@ -532,7 +534,12 @@ $('#imImg').addEventListener('pointerdown',()=>{clearTimeout(t);on(false)});
 const oI=openItem;openItem=function(id){oI.apply(this,arguments);set(id)};
 const cI=closeItem;closeItem=function(){clearTimeout(t);on(false);return cI.apply(this,arguments)};
 const sP=swapPic;swapPic=function(){clearTimeout(t);on(false);return sP.apply(this,arguments)};
-const sv=$('#stkV');if(sv&&!RM)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?sv.play().catch(()=>{}):sv.pause()),{threshold:.2}).observe(sv)})();
+const xv=$('#sxV'),box=xv.closest('.sv');let seen=0;
+const build=()=>{box.classList.add('play');xv.currentTime=0;xv.play().catch(()=>box.classList.remove('play'))};
+const stop=()=>{xv.pause();box.classList.remove('play')};
+xv.addEventListener('ended',()=>{sz=2;stack();setTimeout(stop,80)});
+$('#sxR').onclick=build;$('#szs').addEventListener('click',stop,true);
+if(!RM)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=1;build()}else if(!e.isIntersecting)stop()}),{threshold:.45}).observe(box)})();
 const RVS='.sh2,.card,.val,.way,.loc,.panel,.cover,.sv,.stack .wrap>div:last-child,.about .wrap>div>h2,.about .wrap>div>p,footer .wrap>*';
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;rvIO.unobserve(el);el.classList.add('vis');setTimeout(()=>{el.classList.remove('rv','vis');el.style.transitionDelay=''},1700)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 const rvScan=()=>{if(reduce)return;$$(RVS).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const sib=[...el.parentNode.children].filter(x=>x.matches(RVS)),i=sib.indexOf(el);el.style.transitionDelay=((i%4)*90)+'ms';el.classList.add('rv');rvIO.observe(el)})};
