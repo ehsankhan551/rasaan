@@ -564,17 +564,23 @@ const sec=$('#film'),V=[$('#fA'),$('#fB')],tx=$('#fTx'),tabs=$('#fTabs'),D=8000;
 tabs.innerHTML=F.map((f,k)=>`<button role="tab" aria-selected="${k===0}" data-k="${k}">${f[5]}<i></i></button>`).join('');
 const txt=f=>{const m=MENU.find(x=>x.id===f[0]);$('#fK').textContent=f[2];$('#fH').textContent=f[3];$('#fP').textContent=f[4];const b=$('#fBtn');b.textContent='Order now · SAR '+price(m);b.href='#item='+f[0]};
 const sel=k=>{tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===k);const p=b.querySelector('i');p.style.animation='none';void p.offsetWidth;p.style.animation=''});const b=tabs.children[k];if(b&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})};
-const go=k=>{clearTimeout(t);i=(k+F.length)%F.length;const f=F[i],nx=V[1-cur],old=V[cur];
-  nx.src='video/'+f[1]+'.mp4';nx.poster='video/'+f[1]+'.jpg';nx.currentTime=0;
-  const swap=()=>{nx.play().catch(()=>{});nx.classList.add('on');old.classList.remove('on');setTimeout(()=>old.pause(),1000);cur=1-cur};
-  if(nx.readyState>=2)swap();else{nx.addEventListener('loadeddata',swap,{once:true});setTimeout(()=>{if(!nx.classList.contains('on'))swap()},1500)}
+const kick=v=>{const p=()=>v.play().catch(()=>{});p();if(v.readyState<3)v.addEventListener('canplay',p,{once:true})};
+const pre=k=>{const f=F[(k+F.length)%F.length],nx=V[1-cur];if(!nx.src.endsWith('video/'+f[1]+'.mp4')){nx.preload='auto';nx.poster='video/'+f[1]+'.jpg';nx.src='video/'+f[1]+'.mp4';nx.load()}};
+let gen=0;
+const go=k=>{clearTimeout(t);i=(k+F.length)%F.length;const f=F[i],my=++gen;pre(i);const nx=V[1-cur],old=V[cur];cur=1-cur;
+  try{nx.currentTime=0}catch(e){}
+  let done=false;const swap=()=>{if(done||my!==gen)return;done=true;kick(nx);nx.classList.add('on');old.classList.remove('on');setTimeout(()=>{if(!old.classList.contains('on'))old.pause()},1100);if(vis&&!RM)setTimeout(()=>{if(my===gen)pre(i+1)},2500)};
+  if(nx.readyState>=2)swap();else{nx.addEventListener('loadeddata',swap,{once:true});setTimeout(swap,1200);kick(nx)}
   tx.classList.add('out');setTimeout(()=>{txt(f);tx.classList.remove('out')},420);sel(i);if(vis&&!RM)t=setTimeout(()=>go(i+1),D)};
+/* keep whatever is on screen moving */
+setInterval(()=>{if(!vis||RM)return;const v=V[cur];if(v.paused)kick(v)},1500);
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)});
 $('#fBtn').addEventListener('click',e=>{e.preventDefault();openItem(F[i][0],null)});
 V[0].src='video/double-film.mp4';
 V.forEach(v=>v.addEventListener('ended',()=>{v.currentTime=0;v.play().catch(()=>{})}));
 if(RM){sec.style.setProperty('--fd','0s');return}
-new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){V[cur].play().catch(()=>{});clearTimeout(t);t=setTimeout(()=>go(i+1),D);sel(i)}else{clearTimeout(t);V.forEach(v=>v.pause())}}),{threshold:.25}).observe(sec)})();
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){kick(V[cur]);clearTimeout(t);t=setTimeout(()=>go(i+1),D);sel(i);setTimeout(()=>pre(i+1),2000)}else{clearTimeout(t);V.forEach(v=>v.pause())}}),{threshold:.25}).observe(sec);
+addEventListener('touchstart',()=>{if(vis)kick(V[cur])},{passive:true})})();
 /* menu cards: item films play in the card while it is on screen */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('.cv');if(!v)return;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.5});
