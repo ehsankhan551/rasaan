@@ -84,6 +84,24 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .feat em{font-style:normal;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:17px;background:#fff;color:#111;font-weight:800;font-size:13px}
 .feat .fb{position:absolute;z-index:2;right:-8px;bottom:-8px;height:160px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.6));animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+/* 3D spinning platter */
+.stage{position:relative;isolation:isolate;margin:8px 20px 0;height:calc(400px*var(--S,1));border-radius:30px;overflow:hidden;background:radial-gradient(40% 55% at 50% 0,rgba(255,226,180,.24),transparent 70%),radial-gradient(75% 50% at 50% 64%,#2b2420 0,#141110 55%,#070606 100%);color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 20px 40px rgba(20,10,5,.25)}
+.stage .lbl{position:absolute;left:20px;top:18px;font-weight:800;font-size:11px;letter-spacing:.2em;color:#ff4b43;z-index:1}
+.plat{position:absolute;left:4%;right:4%;top:calc(200px*var(--S,1));height:calc(104px*var(--S,1));border-radius:50%;background:radial-gradient(60% 55% at 50% 38%,rgba(255,236,210,.16),transparent 70%),radial-gradient(closest-side,#2a2522,#1a1715 78%,#0c0a09);box-shadow:inset 0 -7px 0 #050404,inset 0 2px 0 rgba(255,255,255,.14),0 26px 40px rgba(0,0,0,.75)}
+.ti{position:absolute;left:0;top:0;width:140px;transform-origin:50% 100%;will-change:transform,opacity}
+.ti .tag{opacity:var(--t,1);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#111;font:800 12px/1 "Plus Jakarta Sans";padding:6px 9px;border-radius:9px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.ti .tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:rgba(255,255,255,.6)}
+.ti .art{height:112px;margin-top:14px;display:flex;align-items:flex-end;justify-content:center}
+.ti img{display:block;max-width:100%;max-height:100%;filter:drop-shadow(0 14px 10px rgba(0,0,0,.6));-webkit-box-reflect:below -6px linear-gradient(transparent 78%,rgba(255,255,255,.14))}
+.cap{position:absolute;left:0;right:0;top:calc(316px*var(--S,1));text-align:center}
+.cap b{display:block;font-size:calc(21px*var(--S,1));font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.cap span{color:#ffbf1f;font-weight:800;font-size:calc(15px*var(--S,1))}
+.dots{position:absolute;left:0;right:0;top:calc(365px*var(--S,1));display:flex;justify-content:center;gap:5px}
+.dots i{width:14px;height:3px;border-radius:2px;background:#fff;opacity:.3;transition:.3s}
+.dots i.on{opacity:1;width:24px}
+.hint{position:absolute;right:18px;top:16px;margin:0;font-size:11px;font-weight:700;opacity:.6;letter-spacing:.04em}
+.arw{position:absolute;z-index:300;top:calc(140px*var(--S,1));width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center}
+.arw svg{width:18px}.arw.l{left:10px}.arw.r{right:10px}
 .sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 20px 0}
 .sec h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .sec span{color:var(--mut);font-size:13px;font-weight:600}
@@ -254,7 +272,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search burgers and fries" aria-label="Search menu"></label>
 <div class="inst" id="inst"><img src="icons/icon-192.png" alt=""><div><b>Get the app</b><small>Free · adds to your home screen</small></div><button class="ib" id="instGo">Install</button><button class="x" id="instX" aria-label="Dismiss">✕</button></div>
 <nav class="arc" id="arc" aria-label="Categories"></nav>
-<button class="feat" id="feat"><img class="bgc" src="img/cover.webp" alt=""><div><small>THE CHALLENGE</small><h3>Five layers.<br>One legend.</h3><em>Try the 5x5 ›</em></div><img class="fb" src="img/b5.webp" alt=""></button>
+<section class="stage" id="stage" aria-label="Menu platter, swipe to spin"><span class="lbl">ON THE PLATTER</span><p class="hint">Swipe · Tap to open</p><div class="plat"></div><div id="ring"></div>
+<button class="arw l" id="prev" aria-label="Previous item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button class="arw r" id="next" aria-label="Next item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+<div class="cap"><b id="fName"></b><span id="fPrice"></span></div><div class="dots" id="dots"></div></section>
 <div class="sec"><h2 id="secT">Popular now</h2><span id="secN"></span></div>
 <div class="grid" id="grid"></div>
 <div class="foot">
@@ -351,7 +371,7 @@ let cat='all',q='';
 const gridIcon='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>';
 $('#arc').innerHTML=CATS.map(([k,l,img])=>`<button class="cat" data-c="${k}" aria-pressed="${k===cat}"><span class="ci">${img?`<img src="${P(img)}" alt="">`:gridIcon}</span><span>${l}</span></button>`).join('');
 function arcPos(){$$('.cat').forEach((b,i)=>{const d=i-2;b.style.transform=`translateY(${(Math.abs(d)**1.6*9+(b.dataset.c===cat?-6:0)).toFixed(1)}px)`})}
-$('#arc').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));arcPos();renderGrid()});
+$('#arc').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));arcPos();renderGrid();buildRing()});
 arcPos();
 const plusI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const cardH=(m,i)=>{const o=defOpts(m);return `<article class="card" data-id="${m.id}" style="animation-delay:${i*45}ms" tabindex="0" role="button" aria-label="${m.name}, SAR ${unit(m,o)}">${m.tag?`<span class="tg">${m.tag}</span>`:''}<div class="ph"><img src="${P(photo(m))}" alt="" loading="lazy"></div><h3>${m.name}</h3><p>${m.sub} · ${calOf(m,o)} cal</p><div class="ft"><span class="pr">${PR(unit(m,o))}</span><button class="plus" data-q="${m.id}" aria-label="Add ${m.name} to cart">${plusI}</button></div></article>`};
@@ -365,7 +385,33 @@ function gridClick(e){const p=e.target.closest('.plus');if(p){const m=MENU.find(
 const c=e.target.closest('.card');if(c){origin=c.querySelector('.ph img');location.hash='item='+c.dataset.id}}
 $('#grid').addEventListener('click',gridClick);$('#sgrid').addEventListener('click',gridClick);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('card'))e.target.click()});
-$('#feat').onclick=()=>{origin=$('#feat .fb');location.hash='item=b5'};
+/* 3D spinning platter */
+const stage=$('#stage'),ring=$('#ring'),TAU=Math.PI*2,FEAT=['b2','b3','b5','b6','f4'];
+let items=[],rot=0,vel=0,raf=0,dragging=false;
+function buildRing(){const L=MENU.filter(m=>cat!=='all'&&m.cat===cat);const ids=L.map(m=>m.id);FEAT.forEach(id=>{if(ids.length<5&&!ids.includes(id))ids.push(id)});items=(cat==='all'?FEAT:ids).map(id=>MENU.find(m=>m.id===id));
+ring.innerHTML=items.map((it,i)=>`<div class="ti" data-i="${i}"><span class="tag">SAR ${unit(it,defOpts(it))}</span><div class="art"><img src="${P(photo(it))}" alt="${it.name}" draggable="false"></div></div>`).join('');
+$('#dots').innerHTML=items.map(()=>'<i></i>').join('');rot=0;vel=0;place()}
+const step=()=>TAU/items.length,front=()=>{const n=items.length;return((Math.round(-rot/step())%n)+n)%n};
+function place(){const W=stage.clientWidth;if(!W)return;const S=Math.max(.9,Math.min(1.5,W/350));if(stage._S!==S){stage._S=S;stage.style.setProperty('--S',S.toFixed(3))}
+const Rx=W*.38,cy=262*S;
+ring.querySelectorAll('.ti').forEach((el,i)=>{const a=i*step()+rot,c=Math.cos(a),k=(c+1)/2,sc=(.34+.66*k**1.6)*S;
+el.style.setProperty('--t',Math.max(0,Math.min(1,(c-.6)/.35)).toFixed(2));el.style.pointerEvents=c>-.2?'auto':'none';
+el.style.transform=`translate(${(W/2+Math.sin(a)*Rx-70).toFixed(1)}px,${(cy-(1-c)*44*S-(el.offsetHeight||140)).toFixed(1)}px) scale(${sc.toFixed(3)})`;el.style.zIndex=Math.round(c*100)+100;el.style.opacity=(.1+.9*k**2.2).toFixed(2)});
+const f=items[front()];$('#fName').textContent=f.name;$('#fPrice').textContent='SAR '+unit(f,defOpts(f));
+$('#dots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===front()))}
+function spin(){cancelAnimationFrame(raf);let last=performance.now();const tick=now=>{const dt=Math.min(40,now-last);last=now;
+if(Math.abs(vel)>.0004){rot+=vel*dt;vel*=.93}else{vel=0;const d=Math.round(rot/step())*step()-rot;if(Math.abs(d)<.002){rot+=d;place();return}rot+=d*(reduce?1:.2)}place();raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+function goTo(i){let t=-i*step();t+=Math.round((rot-t)/TAU)*TAU;const f0=rot,t0=performance.now();cancelAnimationFrame(raf);
+const tick=now=>{const p=reduce?1:Math.min(1,(now-t0)/480),e=1-(1-p)**3;rot=f0+(t-f0)*e;place();if(p<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+let sx0=0,r0=0,lx=0,lt=0,moved=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.arw'))return;dragging=true;moved=0;sx0=lx=e.clientX;lt=performance.now();r0=rot;vel=0;cancelAnimationFrame(raf);stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx0;moved=Math.max(moved,Math.abs(dx));rot=r0+dx/(stage.clientWidth*.33);const n=performance.now();vel=(e.clientX-lx)/(stage.clientWidth*.33)/Math.max(1,n-lt);lx=e.clientX;lt=n;place()});
+stage.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;if(moved<6){vel=0;const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('ti'));if(el){const i=+el.dataset.i;if(i===front()){origin=el.querySelector('img');location.hash='item='+items[i].id}else goTo(i);return}}spin()});
+stage.addEventListener('pointercancel',()=>{dragging=false;spin()});
+$('#prev').onclick=()=>goTo((front()-1+items.length)%items.length);$('#next').onclick=()=>goTo((front()+1)%items.length);
+new ResizeObserver(()=>place()).observe(stage);addEventListener('load',place);
+buildRing();
+
 $('#bagTop').onclick=()=>location.hash='cart';$('#dCart').onclick=()=>location.hash='cart';
 
 /* branch picker */
@@ -386,7 +432,7 @@ if(h==='checkout'){if(!cart.length){location.replace('#cart');return}renderCheck
 if(h==='saved'){renderSaved();show('saved');return}
 if(h==='orders'){renderOrders();show('orders');return}
 if(h==='done'&&$('#obody').innerHTML){show('done');return}
-show('home')}
+show('home');requestAnimationFrame(place)}
 addEventListener('hashchange',route);
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;if(g)location.hash=g;else history.replaceState(null,'',location.pathname+location.search),route()});
 let navDepth=0;addEventListener('hashchange',()=>navDepth++);
