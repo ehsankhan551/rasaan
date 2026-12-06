@@ -124,6 +124,15 @@ section.s{padding:96px 0}
 .val i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--red);color:#fff;font-style:normal;font-size:22px;margin-bottom:14px}
 .val h3{margin:0 0 4px;font-size:18px}.val p{margin:0;color:var(--mut);font-size:14px}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+.cover{position:relative;margin:0;border-radius:30px;overflow:hidden;min-height:560px;background:#111;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cover:hover img{transform:scale(1.04)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}
+.cover figcaption{position:absolute;z-index:1;left:28px;bottom:24px;color:#fff;line-height:1}
+.cover small{display:block;font-weight:700;letter-spacing:.3em;font-size:12px;opacity:.85}
+.cover b{font:400 48px/1.2 Pacifico,cursive;color:#ff2a22}
+.about .vals{margin-top:26px}
+@media(max-width:860px){.cover{min-height:460px}}
 /* ways to order */
 .ways{background:var(--red);color:#fff}
 .ways .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
@@ -217,13 +226,13 @@ footer .logo b{font-size:30px}footer .logo{text-align:left;display:inline-block}
 <section class="s about" id="about"><div class="wrap">
 <div><p class="kick">Our story</p><h2>Simple burgers, done properly.</h2>
 <p style="color:var(--mut);font-size:18px">We keep the menu short so every part of it is fresh. Beef is ground fresh every day and cooked to order. Potatoes are hand-picked, cut daily and fried when you order. The sauce is our own. That's it.</p>
-<p style="color:var(--mut);font-size:18px">Have it on a toasted bun, or wrapped in crisp lettuce. Pick fresh or caramelized onions. Then stack it from 1x1 all the way to 5x5.</p></div>
-<div class="vals">
+<p style="color:var(--mut);font-size:18px">Have it on a toasted bun, or wrapped in crisp lettuce. Pick fresh or caramelized onions. Then stack it from 1x1 all the way to 5x5.</p><div class="vals">
 <div class="val"><i>🥩</i><h3>Ground daily</h3><p>Fresh Angus beef, ground in-house every day.</p></div>
 <div class="val"><i>🥔</i><h3>Cut fresh</h3><p>Hand-picked potatoes, cut daily and made to order.</p></div>
 <div class="val"><i>🧀</i><h3>Real cheese</h3><p>Real American cheese on every patty.</p></div>
 <div class="val"><i>🥬</i><h3>Your way</h3><p>Bun or lettuce wrap, fresh or caramelized onions.</p></div>
-</div></div></section>
+</div></div>
+<figure class="cover"><img src="img/cover.webp" alt="The California Burger cap and Welcome to California T-shirt" loading="lazy"><figcaption><small>WELCOME TO</small><b>California</b></figcaption></figure></div></section>
 
 <section class="s ways" id="order"><div class="wrap">
 <div class="sh2"><div><p class="kick">Ways to order</p><h2>Hungry? Pick your way.</h2></div></div>
