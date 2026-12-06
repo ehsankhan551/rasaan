@@ -524,7 +524,7 @@ document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.
 (()=>{const v=document.getElementById('fVid');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
 document.querySelector('[data-film]').addEventListener('click',e=>{e.preventDefault();openItem('b2',null)})})();
-const VID={b1:'little-1x1',b2:'double-glow',b3:'triple-turn',b6:'wrap',f1:'fries-pour',f2:'cheese-fries',f3:'cajun-bacon'};
+const VID={b1:'little-1x1',b2:'double-glow',b3:'triple-turn',b4:'four-4x4',b5:'five-5x5-v2',b6:'wrap',f1:'fries-pour',f2:'cheese-fries',f3:'cajun-bacon'};
 /* item films: play over the photo when an item has one */
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,iv=$('#imv'),v=$('#imVid'),b=$('#imPlay');let t=0;
 const on=x=>{iv.classList.toggle('vid',x);b.querySelector('span').textContent=x?'PHOTO':'WATCH';if(x)v.play().catch(()=>{});else v.pause()};
