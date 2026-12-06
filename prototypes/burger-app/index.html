@@ -65,6 +65,18 @@ h1,h2,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.
 .film .fb i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pls 1.6s infinite}
 @keyframes pls{50%{opacity:.25}}
 [dir=rtl] .film::before{transform:scaleX(-1)}
+.film .fv{opacity:0;transition:opacity 1s ease}.film .fv.on{opacity:1}
+.film .ftx{transition:opacity .45s,transform .45s}.film .ftx.out{opacity:0;transform:translateY(14px)}
+.ftabs{display:flex;gap:6px;margin-top:34px;flex-wrap:wrap}
+.ftabs button{position:relative;overflow:hidden;height:34px;padding:0 13px;border-radius:17px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);font:700 12px/1 "DM Sans";cursor:pointer;backdrop-filter:blur(6px)}
+.ftabs button[aria-selected=true]{color:#fff;border-color:rgba(255,255,255,.5)}
+.ftabs button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--ched)}
+.ftabs button[aria-selected=true] i{animation:fprog var(--fd,8s) linear forwards}
+[dir=rtl] .ftabs button i{left:auto;right:0}
+@keyframes fprog{to{width:100%}}
+.card .ph .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}
+.card .ph.pl .cv{opacity:1}.card .ph.pl img{opacity:0}.card .ph .tg{z-index:2}
+@media(max-width:720px){.ftabs{flex-wrap:nowrap;overflow-x:auto;margin-top:24px;scrollbar-width:none}.ftabs::-webkit-scrollbar{display:none}.ftabs button{flex:none}}
 @media(max-width:720px){.film{height:78vh}.film::before{background:linear-gradient(0deg,rgba(10,8,6,.92) 8%,rgba(10,8,6,.35) 55%,rgba(10,8,6,0) 80%)}.film .wrap{padding-bottom:40px}.film video{object-position:58% 50%}}
 .imvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;z-index:2;pointer-events:none}
 .imv.vid .imvid{opacity:1}.imv.vid .imhint{opacity:0}
@@ -354,11 +366,12 @@ footer .logo b{font-size:30px}footer .logo{text-align:left;display:inline-block}
 
 <div class="strip" aria-hidden="true"><div><span>1x1 <i>★</i></span><span>2x2 <i>★</i></span><span>3x3 <i>★</i></span><span>4x4 <i>★</i></span><span>5x5 <i>★</i></span><span>Cali fries <i>★</i></span><span>Fresh cut daily <i>★</i></span><span>Lettuce wrap <i>★</i></span><span>1x1 <i>★</i></span><span>2x2 <i>★</i></span><span>3x3 <i>★</i></span><span>4x4 <i>★</i></span><span>5x5 <i>★</i></span><span>Cali fries <i>★</i></span><span>Fresh cut daily <i>★</i></span><span>Lettuce wrap <i>★</i></span></div></div>
 
-<section class="film" id="film" aria-label="The Double 2x2 on the grill">
-<video id="fVid" muted loop playsinline preload="metadata" poster="video/double-film.jpg"><source src="video/double-film.mp4" type="video/mp4"></video>
+<section class="film" id="film" aria-label="Our menu on the grill">
+<video class="fv on" id="fA" muted playsinline preload="auto" poster="video/double-film.jpg"></video><video class="fv" id="fB" muted playsinline preload="none"></video>
 <span class="fb"><i></i>HOT OFF THE GRILL</span>
-<div class="wrap"><p class="kick">The Double 2x2</p><h2>Melted. Stacked. Yours.</h2><p class="fs">Two fresh-pressed patties, two slices of real American cheese, crisp lettuce and our house Cali sauce. Made the moment you order.</p>
-<div class="fr"><a class="btn" href="#item=b2" data-film="b2">Order the Double · SAR 33</a></div></div></section>
+<div class="wrap"><div class="ftx" id="fTx"><p class="kick" id="fK">The Double 2x2</p><h2 id="fH">Melted. Stacked. Yours.</h2><p class="fs" id="fP">Two fresh-pressed patties, two slices of real American cheese, crisp lettuce and our house Cali sauce. Made the moment you order.</p>
+<div class="fr"><a class="btn" id="fBtn" href="#item=b2">Order now · SAR 33</a></div></div>
+<div class="ftabs" id="fTabs" role="tablist" aria-label="Choose a film"></div></div></section>
 
 <section class="s" id="menu"><div class="wrap">
 <div class="sh2"><div><p class="kick">The menu</p><h2>Burgers & fries</h2></div>
@@ -433,7 +446,7 @@ footer .logo b{font-size:30px}footer .logo{text-align:left;display:inline-block}
 <a class="fab" href="https://wa.me/966555893423" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
 <div class="ov" id="ov" hidden><div class="ovb" id="ovb"></div>
 <article class="im" role="dialog" aria-modal="true" aria-labelledby="imName"><button class="imx" id="imX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<div class="imv" id="imv"><span class="imw" id="imW" aria-hidden="true"></span><i class="imglow"></i><i class="imshd"></i><div class="imimg" id="imImg"><img id="imPic" src="img/b2.webp" alt="" draggable="false"></div><span class="imhint">↔ DRAG TO TURN</span><video class="imvid" id="imVid" muted loop playsinline preload="none"></video><button class="implay" id="imPlay" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>WATCH</span></button></div>
+<div class="imv" id="imv"><span class="imw" id="imW" aria-hidden="true"></span><i class="imglow"></i><i class="imshd"></i><div class="imimg" id="imImg"><img id="imPic" src="img/b2.webp" alt="" draggable="false"></div><span class="imhint">↔ DRAG TO TURN</span><video class="imvid" id="imVid" muted loop playsinline preload="auto"></video><button class="implay" id="imPlay" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>WATCH</span></button></div>
 <div class="imd"><p class="kick" id="imKick" style="margin:0"></p><h2 id="imName"></h2><div class="stars"><b>★★★★★</b><span>4.6 on Google</span></div><p class="imdesc" id="imDesc"></p>
 <div class="imstats"><div><small>Price</small><b id="imPr"></b></div><div><small>Calories</small><b id="imCal"></b></div><div><small id="imK2"></small><b id="imV2"></b></div></div>
 <div id="imOpts"></div>
@@ -520,14 +533,10 @@ const top=$('.top'),prog=$('#prog');const onS=()=>{const y=scrollY,h=document.do
 /* card spotlight */
 document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.closest('.card .ph');if(!ph)return;const r=ph.getBoundingClientRect();ph.style.setProperty('--mx',(e.clientX-r.left)+'px');ph.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 /* scroll reveal */
-/* film: plays only while on screen, never with sound */
-(()=>{const v=document.getElementById('fVid');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
-document.querySelector('[data-film]').addEventListener('click',e=>{e.preventDefault();openItem('b2',null)})})();
 const VID={b1:'little-1x1',b2:'double-glow',b3:'triple-turn',b4:'four-4x4',b5:'five-5x5-v2',b6:'wrap',f1:'fries-pour',f2:'cheese-fries',f3:'cajun-bacon'};
 /* item films: play over the photo when an item has one */
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,iv=$('#imv'),v=$('#imVid'),b=$('#imPlay');let t=0;
-const on=x=>{iv.classList.toggle('vid',x);b.querySelector('span').textContent=x?'PHOTO':'WATCH';if(x)v.play().catch(()=>{});else v.pause()};
+const on=x=>{iv.classList.toggle('vid',x);b.querySelector('span').textContent=x?'PHOTO':'WATCH';if(x){const p=()=>v.play().catch(()=>{});p();if(v.readyState<3)v.addEventListener('canplay',()=>{if(iv.classList.contains('vid'))p()},{once:true})}else v.pause()};
 const set=id=>{clearTimeout(t);on(false);const k=VID[id];b.classList.toggle('has',!!k);if(!k)return;const src='video/'+k+'.mp4';if(!v.src.endsWith(src)){v.src=src;v.poster='video/'+k+'.jpg'}v.currentTime=0;if(!RM)t=setTimeout(()=>{if(!ov.hidden)on(true)},450)};
 b.onclick=e=>{e.stopPropagation();clearTimeout(t);on(!iv.classList.contains('vid'))};
 $('#imImg').addEventListener('pointerdown',()=>{clearTimeout(t);on(false)});
@@ -540,6 +549,37 @@ const stop=()=>{xv.pause();box.classList.remove('play')};
 xv.addEventListener('ended',()=>{sz=2;stack();setTimeout(stop,80)});
 $('#sxR').onclick=build;$('#szs').addEventListener('click',stop,true);
 if(!RM)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=1;build()}else if(!e.isIntersecting)stop()}),{threshold:.45}).observe(box)})();
+/* big film: cycles through every item film */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=[['b2','double-film','The Double 2x2','Melted. Stacked. Yours.','Two fresh-pressed patties, two slices of real American cheese, crisp lettuce and our house Cali sauce. Made the moment you order.','2x2'],
+['b1','little-1x1','The Little 1x1','Small. Mighty. Hot.','One fresh patty, one slice of real cheese. The classic, done right.','1x1'],
+['b3','triple-turn','The Triple 3x3','Three times the beef.','Three patties, three slices of cheese, stacked tall and built to order.','3x3'],
+['b4','four-4x4','Four Layer 4x4','Go big. Go four.','Four fresh patties and four slices of melted cheese for the serious appetite.','4x4'],
+['b5','five-5x5-v2','Five Layer 5x5','The challenge.','Five patties. Five cheese. One very tall burger. Are you in?','5x5'],
+['b6','wrap','Lettuce Wrap','No bun. All flavour.','The 2x2 wrapped in crisp lettuce. Light, fresh, low carb.','Wrap'],
+['f1','fries-pour','Fresh Cut Fries','Cut every day.','Fresh potatoes, cut daily and fried to order. Crispy outside, fluffy inside.','Fries'],
+['f2','cheese-fries','Cheese Fries','Pour it on.','Fresh cut fries under warm, smooth cheese sauce.','Cheese'],
+['f3','cajun-bacon','Cajun Bacon Cheese','Loaded. Spiced. Smoky.','Cajun fries topped with crispy bacon and cheese sauce.','Cajun']];
+const sec=$('#film'),V=[$('#fA'),$('#fB')],tx=$('#fTx'),tabs=$('#fTabs'),D=8000;let i=0,cur=0,t=0,vis=false;
+tabs.innerHTML=F.map((f,k)=>`<button role="tab" aria-selected="${k===0}" data-k="${k}">${f[5]}<i></i></button>`).join('');
+const txt=f=>{const m=MENU.find(x=>x.id===f[0]);$('#fK').textContent=f[2];$('#fH').textContent=f[3];$('#fP').textContent=f[4];const b=$('#fBtn');b.textContent='Order now · SAR '+price(m);b.href='#item='+f[0]};
+const sel=k=>{tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===k);const p=b.querySelector('i');p.style.animation='none';void p.offsetWidth;p.style.animation=''});const b=tabs.children[k];if(b&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})};
+const go=k=>{clearTimeout(t);i=(k+F.length)%F.length;const f=F[i],nx=V[1-cur],old=V[cur];
+  nx.src='video/'+f[1]+'.mp4';nx.poster='video/'+f[1]+'.jpg';nx.currentTime=0;
+  const swap=()=>{nx.play().catch(()=>{});nx.classList.add('on');old.classList.remove('on');setTimeout(()=>old.pause(),1000);cur=1-cur};
+  if(nx.readyState>=2)swap();else{nx.addEventListener('loadeddata',swap,{once:true});setTimeout(()=>{if(!nx.classList.contains('on'))swap()},1500)}
+  tx.classList.add('out');setTimeout(()=>{txt(f);tx.classList.remove('out')},420);sel(i);if(vis&&!RM)t=setTimeout(()=>go(i+1),D)};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)});
+$('#fBtn').addEventListener('click',e=>{e.preventDefault();openItem(F[i][0],null)});
+V[0].src='video/double-film.mp4';
+V.forEach(v=>v.addEventListener('ended',()=>{v.currentTime=0;v.play().catch(()=>{})}));
+if(RM){sec.style.setProperty('--fd','0s');return}
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){V[cur].play().catch(()=>{});clearTimeout(t);t=setTimeout(()=>go(i+1),D);sel(i)}else{clearTimeout(t);V.forEach(v=>v.pause())}}),{threshold:.25}).observe(sec)})();
+/* menu cards: item films play in the card while it is on screen */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('.cv');if(!v)return;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.5});
+const add=()=>$$('#grid .card .ph[data-open]').forEach(ph=>{const k=VID[ph.dataset.open];if(!k||ph.querySelector('.cv'))return;const v=document.createElement('video');v.className='cv';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster='video/'+k+'.jpg';v.src='video/'+k+'.mp4';v.addEventListener('playing',()=>ph.classList.add('pl'));ph.appendChild(v);io.observe(ph)});
+new MutationObserver(add).observe($('#grid'),{childList:true});add()})();
 const RVS='.sh2,.card,.val,.way,.loc,.panel,.cover,.sv,.stack .wrap>div:last-child,.about .wrap>div>h2,.about .wrap>div>p,footer .wrap>*';
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;rvIO.unobserve(el);el.classList.add('vis');setTimeout(()=>{el.classList.remove('rv','vis');el.style.transitionDelay=''},1700)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 const rvScan=()=>{if(reduce)return;$$(RVS).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const sib=[...el.parentNode.children].filter(x=>x.matches(RVS)),i=sib.indexOf(el);el.style.transitionDelay=((i%4)*90)+'ms';el.classList.add('rv');rvIO.observe(el)})};
