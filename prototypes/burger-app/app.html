@@ -63,6 +63,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .srch{display:flex;align-items:center;gap:10px;margin:0 20px;height:54px;padding:0 18px;border-radius:27px;background:var(--s);box-shadow:var(--sh);color:var(--mut)}
 .srch svg{width:20px;flex:none}
 .srch input{flex:1;border:0;background:none;font:500 16px "Plus Jakarta Sans";color:var(--ink);outline:0}
+.dvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;z-index:4;pointer-events:none;background:#0d0a08}
+.dhero.vid .dvid{opacity:1}.dhero.vid .dhint{opacity:0}
+.dplay{position:absolute;z-index:5;left:20px;bottom:14px;display:none;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:17px;border:0;background:#141110;color:#fff;font:800 11px/1 "Plus Jakarta Sans";letter-spacing:.08em;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.dplay.has{display:inline-flex}[dir=rtl] .dplay{left:auto;right:20px}
 .film{position:relative;display:block;margin:16px 20px 0;height:210px;border-radius:26px;overflow:hidden;background:#0d0a08;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
 .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.02)}
 .film::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,8,6,.88) 6%,rgba(10,8,6,.2) 55%,rgba(10,8,6,0))}
@@ -342,7 +346,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <main class="view hide" id="vDetail">
 <div class="dtop"><button class="cb" id="dBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div><button class="cb fav" id="dFav" aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button><button class="cb" id="dCart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><i class="cnt"></i></button></div></div>
 <section class="dhead">
-<div class="dhero"><span class="dword" id="dWord" aria-hidden="true"></span><i class="dglow"></i><i class="ddisc"></i><div class="dimg" id="dImg" aria-label="Drag to turn the burger"><img id="dPic" src="img/b2.webp" alt="" draggable="false"></div><span class="dhint">↔ DRAG TO TURN</span></div>
+<div class="dhero"><span class="dword" id="dWord" aria-hidden="true"></span><i class="dglow"></i><i class="ddisc"></i><div class="dimg" id="dImg" aria-label="Drag to turn the burger"><img id="dPic" src="img/b2.webp" alt="" draggable="false"></div><span class="dhint">↔ DRAG TO TURN</span><video class="dvid" id="dVid" muted loop playsinline preload="none"></video><button class="dplay" id="dPlay" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>WATCH</span></button></div>
 <div class="dinfo"><div><h1 id="dName"></h1><p class="dsub" id="dSub"></p><div class="stars"><b>★★★★★</b>4.6 on Google</div></div><b class="dprice" id="dPrice"></b></div>
 <div class="dstats"><div class="stat"><small>Calories</small><b id="dCal"></b></div><div class="stat"><small id="dK2"></small><b id="dV2"></b></div></div>
 </section>
@@ -499,6 +503,14 @@ if(h==='done'&&$('#obody').innerHTML){show('done');return}
 show('home');requestAnimationFrame(place)}
 (()=>{const v=document.getElementById('fVid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.3}).observe(v)})();
+const VID={b2:'double-glow',b3:'triple-turn',b4:'stack-up',b6:'wrap',f1:'fries-pour'};
+(()=>{const h=document.querySelector('.dhero'),v=$('#dVid'),b=$('#dPlay');
+const on=x=>{h.classList.toggle('vid',x);b.querySelector('span').textContent=x?'PHOTO':'WATCH';if(x)v.play().catch(()=>{});else v.pause()};
+b.onclick=e=>{e.stopPropagation();on(!h.classList.contains('vid'))};
+const oD=openDetail;openDetail=function(m){on(false);const r=oD.apply(this,arguments);const k=VID[m.id];b.classList.toggle('has',!!k);if(k){const src='video/'+k+'.mp4';if(!v.src.endsWith(src)){v.src=src;v.poster='video/'+k+'.jpg'}v.currentTime=0}return r};
+addEventListener('hashchange',()=>{if(!/^#item=/.test(location.hash))on(false)});
+$('#dImg').addEventListener('pointerdown',()=>on(false));
+$('#dOpts').addEventListener('click',e=>{if(e.target.closest('[data-k="size"],[data-k=size]'))on(false)})})();
 addEventListener('hashchange',route);
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;if(g)location.hash=g;else history.replaceState(null,'',location.pathname+location.search),route()});
 let navDepth=0;addEventListener('hashchange',()=>navDepth++);

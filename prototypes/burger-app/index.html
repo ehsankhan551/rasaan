@@ -66,6 +66,12 @@ h1,h2,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.
 @keyframes pls{50%{opacity:.25}}
 [dir=rtl] .film::before{transform:scaleX(-1)}
 @media(max-width:720px){.film{height:78vh}.film::before{background:linear-gradient(0deg,rgba(10,8,6,.92) 8%,rgba(10,8,6,.35) 55%,rgba(10,8,6,0) 80%)}.film .wrap{padding-bottom:40px}.film video{object-position:58% 50%}}
+.imvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;z-index:2;pointer-events:none}
+.imv.vid .imvid{opacity:1}.imv.vid .imhint{opacity:0}
+.implay{position:absolute;z-index:3;left:18px;bottom:16px;display:none;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:18px;border:1px solid rgba(255,255,255,.3);background:rgba(20,17,16,.55);backdrop-filter:blur(8px);color:#fff;font:700 12px/1 "DM Sans";letter-spacing:.08em;cursor:pointer}
+.implay.has{display:inline-flex}[dir=rtl] .implay{left:auto;right:18px}
+.stack{position:relative;isolation:isolate}.stkv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.28;pointer-events:none}
+.stack::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--char) 0,rgba(16,13,12,.4) 45%,var(--char) 100%)}
 @media(max-width:980px){.links{display:none}.burger{display:grid;place-items:center;width:46px;height:46px}.top .btn{display:none}}
 @media(max-width:520px){.view a span{display:none}.top .wrap{gap:10px}}
 .drawer{position:fixed;inset:72px 0 auto;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none;z-index:49;box-shadow:0 20px 30px rgba(0,0,0,.08)}
@@ -358,7 +364,7 @@ footer .logo b{font-size:30px}footer .logo{text-align:left;display:inline-block}
 <div class="grid" id="grid"></div>
 </div></section>
 
-<section class="s stack" id="stack"><div class="wrap">
+<section class="s stack" id="stack"><video class="stkv" id="stkV" muted loop playsinline preload="none" poster="video/stack-up.jpg"><source src="video/stack-up.mp4" type="video/mp4"></video><div class="wrap">
 <div class="sv"><span class="sbg" id="sBg" aria-hidden="true">2x2</span><div class="sfl"><img id="sImg" src="img/b2.webp" alt="Double 2x2 burger"></div></div>
 <div>
 <p class="kick" style="color:var(--ched)">Build your stack</p>
@@ -425,7 +431,7 @@ footer .logo b{font-size:30px}footer .logo{text-align:left;display:inline-block}
 <a class="fab" href="https://wa.me/966555893423" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.3-.6-2.3-1.6-2.9-2.9l1-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
 <div class="ov" id="ov" hidden><div class="ovb" id="ovb"></div>
 <article class="im" role="dialog" aria-modal="true" aria-labelledby="imName"><button class="imx" id="imX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<div class="imv" id="imv"><span class="imw" id="imW" aria-hidden="true"></span><i class="imglow"></i><i class="imshd"></i><div class="imimg" id="imImg"><img id="imPic" src="img/b2.webp" alt="" draggable="false"></div><span class="imhint">↔ DRAG TO TURN</span></div>
+<div class="imv" id="imv"><span class="imw" id="imW" aria-hidden="true"></span><i class="imglow"></i><i class="imshd"></i><div class="imimg" id="imImg"><img id="imPic" src="img/b2.webp" alt="" draggable="false"></div><span class="imhint">↔ DRAG TO TURN</span><video class="imvid" id="imVid" muted loop playsinline preload="none"></video><button class="implay" id="imPlay" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>WATCH</span></button></div>
 <div class="imd"><p class="kick" id="imKick" style="margin:0"></p><h2 id="imName"></h2><div class="stars"><b>★★★★★</b><span>4.6 on Google</span></div><p class="imdesc" id="imDesc"></p>
 <div class="imstats"><div><small>Price</small><b id="imPr"></b></div><div><small>Calories</small><b id="imCal"></b></div><div><small id="imK2"></small><b id="imV2"></b></div></div>
 <div id="imOpts"></div>
@@ -516,6 +522,17 @@ document.addEventListener('pointermove',e=>{const ph=e.target.closest&&e.target.
 (()=>{const v=document.getElementById('fVid');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('loop');return}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25}).observe(v);
 document.querySelector('[data-film]').addEventListener('click',e=>{e.preventDefault();openItem('b2',null)})})();
+const VID={b2:'double-glow',b3:'triple-turn',b4:'stack-up',b6:'wrap',f1:'fries-pour'};
+/* item films: play over the photo when an item has one */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,iv=$('#imv'),v=$('#imVid'),b=$('#imPlay');let t=0;
+const on=x=>{iv.classList.toggle('vid',x);b.querySelector('span').textContent=x?'PHOTO':'WATCH';if(x)v.play().catch(()=>{});else v.pause()};
+const set=id=>{clearTimeout(t);on(false);const k=VID[id];b.classList.toggle('has',!!k);if(!k)return;const src='video/'+k+'.mp4';if(!v.src.endsWith(src)){v.src=src;v.poster='video/'+k+'.jpg'}v.currentTime=0;if(!RM)t=setTimeout(()=>{if(!ov.hidden)on(true)},900)};
+b.onclick=e=>{e.stopPropagation();clearTimeout(t);on(!iv.classList.contains('vid'))};
+$('#imImg').addEventListener('pointerdown',()=>{clearTimeout(t);on(false)});
+const oI=openItem;openItem=function(id){oI.apply(this,arguments);set(id)};
+const cI=closeItem;closeItem=function(){clearTimeout(t);on(false);return cI.apply(this,arguments)};
+const sP=swapPic;swapPic=function(){clearTimeout(t);on(false);return sP.apply(this,arguments)};
+const sv=$('#stkV');if(sv&&!RM)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?sv.play().catch(()=>{}):sv.pause()),{threshold:.2}).observe(sv)})();
 const RVS='.sh2,.card,.val,.way,.loc,.panel,.cover,.sv,.stack .wrap>div:last-child,.about .wrap>div>h2,.about .wrap>div>p,footer .wrap>*';
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;rvIO.unobserve(el);el.classList.add('vis');setTimeout(()=>{el.classList.remove('rv','vis');el.style.transitionDelay=''},1700)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 const rvScan=()=>{if(reduce)return;$$(RVS).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const sib=[...el.parentNode.children].filter(x=>x.matches(RVS)),i=sib.indexOf(el);el.style.transitionDelay=((i%4)*90)+'ms';el.classList.add('rv');rvIO.observe(el)})};
